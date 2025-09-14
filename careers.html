@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers at Mazda | Join Our Team</title>
+
+  <!-- Fonts: Inter (body/UI) + Montserrat (headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      /* Brand */
+      --brand-red: #e40000;
+      --ink: #0b0d10;
+      --paper: #ffffff;
+      --light-gray: #f6f7f9;
+
+      /* Header */
+      --header-h: 72px;
+
+      /* Mazda-MY Typography */
+      --ff-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+        sans-serif;
+      --ff-head: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto,
+        Arial, sans-serif;
+
+      --lh-body: 1.55;
+
+      --size-body: 16px;
+      /* body copy / lists */
+      --size-lead: 18px;
+      /* lead / big body */
+      --size-h3: 22px;
+      /* subheading */
+      --size-h2: 28px;
+      /* section title */
+      --size-hero: 40px;
+      /* display / hero H1 */
+      --size-ui: 14.5px;
+      /* buttons / tabs / small labels */
+
+      --ui-track: 0.1em;
+      /* 0.08–0.12em */
+    }
+
+    /* Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--ff-body);
+      font-weight: 400;
+      line-height: var(--lh-body);
+      color: #333;
+      background-color: var(--paper);
+      font-size: var(--size-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Headings */
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--ff-head);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #111;
+      text-transform: none;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: var(--size-hero);
+    }
+
+    h2 {
+      font-size: var(--size-h2);
+    }
+
+    h3 {
+      font-size: var(--size-h3);
+    }
+
+    /* ===== Main Header ===== */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: var(--ink);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+    }
+
+    .main-header nav {
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .nav-logo img {
+      height: 32px;
+      display: block;
+      filter: invert(1);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      position: relative;
+      display: inline-block;
+      font-family: var(--ff-body);
+      font-weight: 600;
+      font-size: var(--size-ui);
+      letter-spacing: var(--ui-track);
+      text-transform: uppercase;
+      padding: 0.35rem 0;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -6px;
+      height: 2px;
+      background: var(--brand-red);
+      transition: right 0.25s ease;
+    }
+
+    .nav-link:hover::after {
+      right: 0;
+    }
+
+    /* ===== Mega Dropdowns ===== */
+    .vehicles-dropdown {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #fff;
+      z-index: 999;
+      display: flex;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      color: #222;
+    }
+
+    .vehicles-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dropdown-close {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      font-size: 28px;
+      color: #222;
+      cursor: pointer;
+    }
+
+    .dropdown-sidebar {
+      width: 300px;
+      padding: 32px;
+      border-right: 1px solid #eee;
+    }
+
+    .dropdown-sidebar ul {
+      list-style: none;
+    }
+
+    .dropdown-sidebar a {
+      display: block;
+      padding: 12px 0;
+      font-weight: 800;
+      text-decoration: none;
+      color: #555;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: var(--size-ui);
+    }
+
+    .dropdown-sidebar li.active a {
+      color: #000;
+    }
+
+    .dropdown-content {
+      flex: 1;
+      padding: 32px;
+      overflow: auto;
+    }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 36px;
+    }
+
+    .vehicle-item {
+      text-align: center;
+      background: #f9f9f9;
+      border: 1px solid #eee;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .vehicle-item img {
+      width: 100%;
+      height: 188px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      transition: transform 0.25s ease;
+    }
+
+    .vehicle-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .vehicle-item h3 {
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .vehicle-item .subtitle {
+      font: 600 0.95rem var(--ff-body);
+      color: #777;
+      margin: 6px 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .vehicle-item-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .vehicle-item-links a {
+      font: 800 0.82rem var(--ff-body);
+      color: #111;
+      text-decoration: none;
+      border-bottom: 2px solid var(--brand-red);
+      padding-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .full-width-dropdown {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      width: 100%;
+      background: #fff;
+      color: #222;
+      z-index: 998;
+      padding: 32px 64px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-14px);
+      transition: opacity 0.25s ease, visibility 0.25s ease,
+        transform 0.25s ease;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .full-width-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-column h4 {
+      font: 800 1rem var(--ff-head);
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .dropdown-column a {
+      color: #222;
+      text-decoration: none;
+      display: block;
+      padding: 8px 0;
+      font: 600 0.95rem var(--ff-body);
+      transition: color 0.25s ease;
+    }
+
+    .dropdown-column a:hover {
+      color: var(--brand-red);
+    }
+
+    .full-width-dropdown.owners-dropdown {
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+
+    .owners-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #222;
+      background: #f9f9f9;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .owners-dropdown-item img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: grayscale(100%);
+    }
+
+    .owners-dropdown-item h4 {
+      font: 800 1rem var(--ff-body);
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== Hero ===== */
+    .hero-bg {
+      background-image: url("assets/Images/Career/musa-homepage-hero-desktop-logo.png");
+      background-size: cover;
+      background-position: center;
+      height: 60vh;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .hero-bg .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-bg .hero-wrap {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 1rem;
+      max-width: 56rem;
+    }
+
+    .hero-bg h1 {
+      font-size: var(--size-hero);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-bg p {
+      font-size: var(--size-lead);
+    }
+
+    /* ===== Open Positions (accordion + filters) ===== */
+    #openings {
+      padding: 80px 24px;
+      background: #f9fafb;
+    }
+
+    .positions-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    #openings h2 {
+      font-size: var(--size-h2);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    #job-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      background: #f0f2f5;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+      font-family: var(--ff-body);
+      font-weight: 600;
+      font-size: var(--size-ui);
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      letter-spacing: var(--ui-track);
+      text-transform: uppercase;
+    }
+
+    .filter-btn:hover {
+      background: #e8eaee;
+    }
+
+    /* Active tab: brand red + bottom underline */
+    .filter-btn.active {
+      background: #fff;
+      color: var(--brand-red);
+      border-color: var(--brand-red);
+      box-shadow: inset 0 -2px 0 var(--brand-red);
+    }
+
+    .accordion-item {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .accordion-item:hover {
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      cursor: pointer;
+    }
+
+    .accordion-header h3 {
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #111;
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .accordion-header .closing-date {
+      font: 500 0.82rem var(--ff-body);
+      color: #6b7280;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .accordion-icon {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.7s ease-out, padding 0.7s ease-out;
+      padding: 0 24px;
+    }
+
+    .accordion-item.open .accordion-content {
+      max-height: 2000px;
+      padding: 0 24px 24px 24px;
+    }
+
+    .job-detail-image {
+      display: block;
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      margin: 0 auto 24px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .apply-now-btn {
+      display: inline-block;
+      background: #111;
+      color: #fff;
+      border: 2px solid #111;
+      font: 700 var(--size-ui) var(--ff-body);
+      letter-spacing: var(--ui-track);
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .apply-now-btn:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    /* ===== Application Modal ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1060;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+
+    .modal.open .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #modal-title {
+      font: 800 1.2rem var(--ff-head);
+      text-transform: none;
+    }
+
+    #close-modal {
+      font-size: 2rem;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    #application-form {
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font: 800 0.8rem var(--ff-body);
+      color: #374151;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: var(--ff-body);
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand-red);
+      box-shadow: 0 0 0 3px rgba(228, 0, 0, 0.12);
+    }
+
+    #cv_file {
+      padding: 0;
+      border: none;
+    }
+
+    #cv_file::file-selector-button {
+      background: #fee2e2;
+      color: var(--brand-red);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    #cv_file::file-selector-button:hover {
+      background: #fecaca;
+    }
+
+    .modal-footer {
+      padding: 20px 24px;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+    }
+
+    .submit-app-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--brand-red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: 700 1rem var(--ff-body);
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-app-btn:hover {
+      background: #c30000;
+    }
+
+    /* ===== Footer & Contact Form ===== */
+    footer {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 80px 40px 30px;
+    }
+
+    .footer-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      padding: 50px 0 40px;
+    }
+
+    .footer-column h4 {
+      font: 800 1.1rem var(--ff-head);
+      margin-bottom: 20px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      padding: 5px 0;
+      display: inline-block;
+    }
+
+    .footer-column a:hover {
+      color: var(--brand-red);
+    }
+
+    .footer-legal {
+      max-width: 1400px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 40px;
+      font: 500 0.8rem var(--ff-body);
+      color: #888;
+    }
+
+    .footer-legal a {
+      color: #888;
+      text-decoration: none;
+      margin-right: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-legal a:hover {
+      color: var(--brand-red);
+    }
+
+    .locations-wrapper {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .location-details-left,
+    .location-details-right {
+      flex: 1 1 250px;
+    }
+
+    .footer-tab {
+      width: 100%;
+      text-align: left;
+      background: #111;
+      color: #eee;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font: 800 var(--size-ui) var(--ff-body);
+      letter-spacing: var(--ui-track);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-tab-icon {
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+
+    .footer-tab[aria-expanded="true"] .footer-tab-icon {
+      transform: rotate(45deg);
+    }
+
+    .footer-tab-panel {
+      margin-top: 12px;
+      background: #0f0f0f;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .chat-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1050;
+      background: linear-gradient(135deg, #e40000, #7a0f0f);
+      box-shadow: 0 10px 25px rgba(228, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .chat-icon:hover {
+      transform: scale(1.05);
+    }
+
+    .chat-icon.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+    }
+
+    .contact-form-container {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 700px;
+      max-width: 90vw;
+      max-height: 80vh;
+      background: #fff;
+      color: #222;
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      z-index: 1050;
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s ease,
+        visibility 0.25s ease;
+      border: 1px solid #ddd;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--ff-body);
+    }
+
+    .contact-form-container.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .contact-form-header {
+      background: #f0f2f5;
+      color: #111;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .greeting-content {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .greeting-content p {
+      margin: 0;
+      font: 500 0.9rem var(--ff-body);
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .greeting-content h4 {
+      margin: 0;
+      font: 800 1.1rem var(--ff-head);
+    }
+
+    .brand-logo {
+      height: 36px;
+    }
+
+    .close-btn {
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #111;
+    }
+
+    .contact-form-body {
+      display: flex;
+      overflow: auto;
+    }
+
+    .form-column {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .details-column {
+      flex: 1;
+      padding: 20px;
+      background: #f0f2f5;
+      border-left: 1px solid #ddd;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font: 800 0.8rem var(--ff-body);
+      color: #111;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #222;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font: 500 1rem var(--ff-body);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--brand-red);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .submit-button {
+      background: var(--brand-red);
+      color: #fff;
+      font: 800 var(--size-ui) var(--ff-body);
+      letter-spacing: var(--ui-track);
+      text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      background: #c30000;
+    }
+
+    #contactForm {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .form-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 160px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #222;
+      color: #fff;
+      border: 1px solid #444;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1060;
+    }
+
+    .form-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-toast.success {
+      background: #d4edda;
+      color: #155724;
+      border-color: #c3e6cb;
+    }
+
+    .form-toast.error {
+      background: #f8d7da;
+      color: #721c24;
+      border-color: #f5c6cb;
+    }
+
+    /* --- Minimal utility fallbacks (for existing classnames) --- */
+    .text-white {
+      color: #fff;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .px-4 {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .mb-12 {
+      margin-bottom: 3rem;
+    }
+
+    .space-y-4>*+* {
+      margin-top: 1rem;
+    }
+
+    .max-w-2xl {
+      max-width: 42rem;
+    }
+
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .relative {
+      position: relative;
+    }
+
+    .absolute {
+      position: absolute;
+    }
+
+    .inset-0 {
+      inset: 0;
+    }
+
+    .z-10 {
+      z-index: 10;
+    }
+
+    @media (max-width: 720px) {
+      .hero-bg {
+        height: 50vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="main-header" id="mainHeader">
+    <nav>
+      <a href="index.html" class="nav-logo">
+        <img src="assets/Images/Logo/Mazda nav and footer logo.png" alt="Mazda" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" id="vehicles-trigger" class="nav-link">Models</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="offers.html" class="nav-link">Offers</a></li>
+        <li><a href="careers.html" class="nav-link">Careers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Vehicles Dropdown -->
+  <div class="vehicles-dropdown" id="vehicles-dropdown">
+    <div class="dropdown-close" id="dropdown-close-btn">
+      <i class="fas fa-times"></i>
+    </div>
+    <div class="dropdown-sidebar">
+      <ul>
+        <li class="active"><a href="#" data-filter="all">All Models</a></li>
+        <li><a href="#" data-filter="suv">SUV Range</a></li>
+        <li><a href="#" data-filter="car">Sedan & Hatch Range</a></li>
+        <li><a href="#" data-filter="pickup">Utility Range</a></li>
+      </ul>
+    </div>
+    <div class="dropdown-content">
+      <div class="vehicle-grid"></div>
+    </div>
+  </div>
+
+  <!-- (Optional) Full-width dropdowns if you wire triggers later -->
+  <div class="full-width-dropdown" id="about-dropdown">
+    <div class="dropdown-column">
+      <h4>About Mazda</h4>
+      <ul>
+        <li><a href="aboutus.html">Our Philosophy</a></li>
+        <li><a href="aboutus.html#who-we-are">Who We Are</a></li>
+        <li>
+          <a href="aboutus.html#board-of-directors">Board of Directors</a>
+        </li>
+      </ul>
+    </div>
+    <div class="dropdown-column">
+      <h4>Career</h4>
+      <ul>
+        <li><a href="careers.html">Current Openings</a></li>
+        <li><a href="careers.html">Life at Mazda</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="full-width-dropdown owners-dropdown" id="owners-dropdown">
+    <a href="owners-parts.html" class="owners-dropdown-item">
+      <img src="assets/Images/OWNERS TAB/icon_spare_parts.png" alt="Parts" />
+      <h4>PARTS</h4>
+    </a>
+    <a href="owners-warranty.html" class="owners-dropdown-item">
+      <img src="assets/Images/OWNERS TAB/icon_warranty.png" alt="Warranty" />
+      <h4>WARRANTY</h4>
+    </a>
+    <a href="our-locations.html" class="owners-dropdown-item">
+      <img src="assets/Images/OWNERS TAB/icon_find_a_dealer.png" alt="Our Locations" />
+      <h4>OUR LOCATIONS</h4>
+    </a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-bg text-white">
+      <div class="hero-overlay"></div>
+      <div class="hero-wrap">
+        <h1>Join Our Team</h1>
+        <p class="max-w-2xl mx-auto">
+          We're looking for passionate, innovative people to help us build the
+          future of driving.
+        </p>
+      </div>
+    </section>
+
+    <!-- Openings -->
+    <section class="py-20 bg-white" id="openings">
+      <div class="positions-container">
+        <h2 class="text-center">Open Positions</h2>
+
+        <div id="job-filters"></div>
+
+        <div id="job-listings" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+
+<!-- ===== FOOTER (same as CX-3; no contact icon/form) ===== -->
+<footer id="footer" data-theme="dark">
+  <div class="footer-main">
+    <div class="footer-column">
+      <h4>Explore Mazda</h4>
+      <ul>
+        <li><a href="who-we-are.html">Who We Are</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="parts.html">Parts</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Book a Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Our Locations</h4>
+      <p><strong>HEAD OFFICE SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</strong><br>No 449, Negambo Road, Peliyagoda,
+        Sri Lanka.</p>
+      <p><strong>Colonial Motors (Ceylon) Ltd SERVICE CENTER &amp; SPARE PARTS</strong><br>No 41/35, Nagahamulla road,
+        Thalangama south, Pelawaththa, Baththaramulla, Sri Lanka.</p>
+    </div>
+
+    <div class="footer-column">
+      <button class="footer-tab" aria-expanded="false" aria-controls="contact-details-panel">
+        Contact Details <span class="footer-tab-icon">+</span>
+      </button>
+      <div id="contact-details-panel" class="footer-tab-panel" hidden>
+        <div class="footer-contact-block">
+          <h5>HEAD OFFICE</h5>
+          <p>SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</p>
+          <p><strong>Phone:</strong> <a href="tel:+94117699555">0117 699 555</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+        </div>
+
+        <div class="footer-contact-block">
+          <h5>Colonial Motors (Ceylon) Ltd</h5>
+          <p>SERVICE CENTER &amp; SPARE PARTS</p>
+          <p><strong>Phone:</strong> <a href="tel:+9412785800">0112 785 800</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-social-section">
+    <h4>FOLLOW US</h4>
+    <div class="footer-social-icons">
+      <a href="https://www.facebook.com/MazdaLanka/" target="_blank" rel="noopener" aria-label="Facebook"><i
+          class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/mazda_lanka/" target="_blank" rel="noopener" aria-label="Instagram"><i
+          class="fa-brands fa-instagram"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <p>| <a href="terms-and-conditions.html">TERMS & CONDITIONS</a> |</p>
+    <p class="copyright">© 2025 Mazda. All rights reserved. Specifications, features, equipment, options and prices
+      subject to change without notice.</p>
+  </div>
+</footer>
+
+
+
+
+  <div id="formToast" class="form-toast" role="status" aria-live="polite"></div>
+  
+  <script src="./js/load-chat.js"></script>
+  <!-- Application Modal -->
+  <div id="application-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Apply for Job Title</h3>
+        <button id="close-modal">&times;</button>
+      </div>
+      <form id="application-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" name="name" id="full_name" required />
+        </div>
+        <div class="form-group">
+          <label for="email_address">Email Address</label>
+          <input type="email" name="email" id="email_address" required />
+        </div>
+        <div class="form-group">
+          <label for="cover_letter">Cover Letter (Optional)</label>
+          <textarea name="coverLetter" id="cover_letter" rows="4"
+            placeholder="Tell us why you're interested in this position..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cv_file">Upload CV (PDF, DOCX)</label>
+          <input type="file" name="cv" id="cv_file" accept=".pdf,.doc,.docx" required />
+        </div>
+        <input type="hidden" name="position" id="form-position" value="" />
+        <div class="modal-footer">
+          <button type="submit" class="submit-app-btn">Submit Application</button>
+        </div>
+      </form>
+      <p id="form-status" class="text-center" style="padding: 12px 0; font: 600 0.9rem var(--ff-body)"></p>
+    </div>
+  </div>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const qs = (s, r = document) => r.querySelector(s);
+      const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+      /* ===== Job data ===== */
+      const jobs = [
+        {
+          title:
+            "Assistant Manager - Branding and Events (Fixed Term Contract)",
+          closingDate: "07/09/2025",
+          department: "Marketing",
+          detailImage: "assets/Images/Career/Assistant Manager.png",
+        },
+        {
+          title: "Engineer - IT Security",
+          closingDate: "03/09/2025",
+          department: "Technology",
+          detailImage:
+            "https://placehold.co/800x1131/2d3b56/ffffff?text=IT+Security+Role",
+        },
+        {
+          title: "Senior Engineer / Lead Engineer - IT Service Management",
+          closingDate: "03/09/2025",
+          department: "Technology",
+          detailImage:
+            "https://placehold.co/800x1131/333333/ffffff?text=Senior+Engineer+Role",
+        },
+        {
+          title: "Retail Sales Associate",
+          closingDate: "06/09/2025",
+          department: "Sales",
+          detailImage:
+            "https://placehold.co/800x1131/e40000/ffffff?text=Sales+Associate",
+        },
+        {
+          title: "Accountant",
+          closingDate: "25/10/2025",
+          department: "Finance",
+          detailImage: "assets/Images/Career/Accountant.png",
+        },
+        {
+          title: "Internship",
+          closingDate: "31/12/2025",
+          department: "Internship",
+          detailImage:
+            "https://placehold.co/800x1131/8a8a8a/ffffff?text=Internship+Program",
+        },
+      ];
+
+      const jobListingsContainer = qs("#job-listings");
+      const jobFiltersContainer = qs("#job-filters");
+      const applicationModal = qs("#application-modal");
+      const closeModalButton = qs("#close-modal");
+      const modalTitle = qs("#modal-title");
+      const applicationForm = qs("#application-form");
+      const formStatus = qs("#form-status");
+
+      /* Build filters */
+      const departments = ["All", ...new Set(jobs.map((j) => j.department))];
+      jobFiltersContainer.innerHTML = departments
+        .map(
+          (d) =>
+            `<button class="filter-btn ${d === "All" ? "active" : ""
+            }" data-filter="${d}">${d}</button>`
+        )
+        .join("");
+
+      /* Render jobs */
+      function renderJobs(filter = "All") {
+        const filtered =
+          filter === "All"
+            ? jobs
+            : jobs.filter((j) => j.department === filter);
+        jobListingsContainer.innerHTML = filtered
+          .map(
+            (job) => `
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div>
+            <p class="closing-date">Closing Date: ${job.closingDate}</p>
+            <h3>${job.title}</h3>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-content">
+          <img src="${job.detailImage}" alt="${job.title}" class="job-detail-image">
+          <button class="apply-now-btn" data-job-title="${job.title}">Apply Now →</button>
+        </div>
+      </div>
+    `
+          )
+          .join("");
+      }
+      renderJobs();
+
+      /* Filter interactions (tabs) */
+      jobFiltersContainer.addEventListener("click", (e) => {
+        if (e.target.classList.contains("filter-btn")) {
+          qsa(".filter-btn").forEach((b) => b.classList.remove("active"));
+          e.target.classList.add("active");
+          renderJobs(e.target.dataset.filter);
+        }
+      });
+
+      /* Accordion + open modal */
+      jobListingsContainer.addEventListener("click", (e) => {
+        const header = e.target.closest(".accordion-header");
+        if (header) {
+          const item = header.parentElement;
+          const wasOpen = item.classList.contains("open");
+          qsa(".accordion-item.open").forEach((x) =>
+            x.classList.remove("open")
+          );
+          if (!wasOpen) item.classList.add("open");
+        }
+
+        // Handle apply button clicks
+        const applyBtn = e.target.closest(".apply-now-btn");
+        if (applyBtn) {
+          const jobTitle = applyBtn.dataset.jobTitle;
+          modalTitle.textContent = `Apply for: ${jobTitle}`;
+          qs("#form-position").value = jobTitle;
+          applicationModal.classList.add("open");
+        }
+      });
+
+      /* Modal close */
+      const closeModal = () => {
+        applicationModal.classList.remove("open");
+        applicationForm.reset();
+        formStatus.textContent = "";
+        formStatus.style.color = "";
+      };
+      closeModalButton.addEventListener("click", closeModal);
+      applicationModal.addEventListener("click", (e) => {
+        if (e.target === applicationModal) closeModal();
+      });
+
+      /* Handle form submission - FIXED */
+      applicationForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const submitBtn = qs(".submit-app-btn");
+        const originalText = submitBtn.textContent;
+
+        // Show loading state
+        submitBtn.textContent = "Submitting...";
+        submitBtn.disabled = true;
+        formStatus.textContent = "";
+
+        try {
+          // Create FormData object from the form
+          const formData = new FormData(applicationForm);
+
+          const response = await fetch("http://localhost:3000/submitJobApplication", {
+            method: "POST",
+            body: formData
+          });
+
+          if (!response.ok) {
+            console.error("Error submitting application:", response.status, response.statusText);
+            formStatus.textContent = "Error submitting application. Please try again.";
+            formStatus.style.color = "#dc3545";
+            return;
+          }
+
+          const contentType = response.headers.get("Content-Type");
+          if (!contentType || !contentType.includes("application/json")) {
+            console.error("Unexpected response content type:", contentType);
+            formStatus.textContent = "Error submitting application. Please try again.";
+            formStatus.style.color = "#dc3545";
+            return;
+          }
+
+          const result = await response.json();
+
+          if (result.status === "success") {
+            formStatus.textContent = "Application submitted successfully!";
+            formStatus.style.color = "#28a745";
+            applicationForm.reset();
+
+            // Close modal after 2 seconds
+            setTimeout(() => {
+              closeModal();
+            }, 2000);
+          } else {
+            formStatus.textContent = result.message || "Error submitting application.";
+            formStatus.style.color = "#dc3545";
+          }
+
+        } catch (error) {
+          console.error("Application submission error:", error);
+          formStatus.textContent = "Error submitting application. Please try again.";
+          formStatus.style.color = "#dc3545";
+        } finally {
+          // Restore button state
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        }
+      });
+
+      /* ===== Mega dropdowns ===== */
+      (function () {
+        const triggers = {
+          "vehicles-trigger": qs("#vehicles-dropdown"),
+          "about-trigger": qs("#about-dropdown"),
+          "owners-trigger": qs("#owners-dropdown"),
+        };
+        const all = Object.values(triggers).filter(Boolean);
+        const closeAll = () =>
+          all.forEach((dd) => dd.classList.remove("active"));
+        document.querySelectorAll('[id$="-trigger"]').forEach((t) => {
+          t.addEventListener("click", (e) => {
+            e.preventDefault();
+            const dd = triggers[t.id];
+            if (!dd) return;
+            const was = dd.classList.contains("active");
+            closeAll();
+            if (!was) dd.classList.add("active");
+            if (t.id === "vehicles-trigger")
+              document.dispatchEvent(
+                new CustomEvent("populateVehicles", {
+                  detail: { filter: "all" },
+                })
+              );
+          });
+        });
+        qs("#dropdown-close-btn")?.addEventListener("click", closeAll);
+        document.addEventListener("click", (e) => {
+          if (
+            !e.target.closest(
+              '.vehicles-dropdown, .full-width-dropdown, [id$="-trigger"]'
+            )
+          )
+            closeAll();
+        });
+
+        const filterLinks = qsa(".dropdown-sidebar a");
+        const grid = qs(".dropdown-content .vehicle-grid");
+        const IMG_BASE = "assets/Images/VehiclesWebImages/";
+        const vehicles = [
+          {
+            name: "Mazda CX-3",
+            subtitle: "Compact Crossover",
+            category: "suv",
+            img: IMG_BASE + "cx-3%20Original.png",
+            exploreLink: "cx3-detail.html",
+            buildLink: "#",
+          },
+          {
+            name: "Mazda CX-5",
+            subtitle: "Dynamic Crossover",
+            category: "suv",
+            img: IMG_BASE + "cx-5%20Original.png",
+            exploreLink: "cx5-detail.html",
+            buildLink: "buildyourmazda-cx5.html",
+          },
+          {
+            name: "Mazda CX-60",
+            subtitle: "Performance SUV",
+            category: "suv",
+            img: IMG_BASE + "cx-60%20Original.png",
+            exploreLink: "cx60-detail.html",
+            buildLink: "Buildyourcx60.html",
+          },
+          {
+            name: "Mazda2 Hatchback",
+            subtitle: "Agile Hatchback",
+            category: "car",
+            img: IMG_BASE + "Mazda-2%20HatchBack%20Original.png",
+            exploreLink: "mazda2-hatch-detail.html",
+            buildLink: "#",
+          },
+          {
+            name: "Mazda2 Sedan",
+            subtitle: "Elegant Sedan",
+            category: "car",
+            img: IMG_BASE + "Mazda2%20Original.png",
+            exploreLink: "mazda2-sedan-detail.html",
+            buildLink: "#",
+            boost: 1.12,
+          },
+          {
+            name: "Mazda3 Sedan",
+            subtitle: "Sophisticated Sedan",
+            category: "car",
+            img: IMG_BASE + "m3-sdn.png",
+            exploreLink: "mazda3-detail.html",
+            buildLink: "Buildyourmazda3.html",
+          },
+          {
+            name: "Mazda BT-50",
+            subtitle: "Rugged Utility",
+            category: "pickup",
+            img: IMG_BASE + "BT-50%20Original.webp",
+            exploreLink: "bt50-detail.html",
+            buildLink: "buildyourmazda-bt50.html",
+          },
+        ];
+        function draw(filter = "all") {
+          if (!grid) return;
+          grid.innerHTML = "";
+          const list =
+            filter === "all"
+              ? vehicles
+              : vehicles.filter((v) => v.category === filter);
+          list.forEach((v) => {
+            const scaleStyle = v.boost
+              ? `style="--base-scale:${v.boost}"`
+              : "";
+            grid.insertAdjacentHTML(
+              "beforeend",
+              `
+          <div class="vehicle-item" data-category="${v.category}">
+            <a href="${v.exploreLink}">
+              <img ${scaleStyle} src="${v.img}" alt="${v.name
+              }" onerror="this.src='https://placehold.co/600x300/cccccc/333333?text=${encodeURIComponent(
+                v.name
+              )}'">
+            </a>
+            <h3>${v.name}</h3>
+            <p class="subtitle">${v.subtitle}</p>
+            <div class="vehicle-item-links">
+              <a href="${v.exploreLink}">Explore</a>
+              <a href="${v.buildLink}">Build</a>
+            </div>
+          </div>
+        `
+            );
+          });
+        }
+        document.addEventListener("populateVehicles", (e) =>
+          draw(e.detail.filter)
+        );
+        filterLinks.forEach((a) =>
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            filterLinks.forEach((x) =>
+              x.parentElement.classList.remove("active")
+            );
+            a.parentElement.classList.add("active");
+            draw(a.dataset.filter);
+          })
+        );
+      })();
+
+
+
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° View & Build - Mazda3 HB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        /* CSS variables for consistent theming */
+        :root {
+            --brand-red: #e40000;
+            --brand-black: #0a0a0a;
+            --brand-charcoal: #1a1a1a;
+            --brand-dark-gray: #222222;
+            --brand-light-gray: #f8f8f8;
+            --brand-white: #ffffff;
+            --transition-fast: all 0.3s ease;
+            --transition-slow: all 0.6s ease;
+        }
+
+        /* Basic box-sizing and font styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: var(--brand-light-gray);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Fixed header for navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .nav-logo img { height: 25px; }
+        .nav-links { display: flex; list-style: none; gap: 40px; }
+        .nav-links a { 
+            color: var(--brand-white); 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 14px; 
+            text-transform: uppercase; 
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--brand-red);
+        }
+
+        /* General section styles */
+        .section-title {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--brand-black);
+            text-align: center;
+        }
+        
+        .virtual-view-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        /* --- 360 VIRTUAL VIEW & BUILD SECTION --- */
+        .build-view-section {
+            padding: 150px 20px 80px;
+            text-align: center;
+            background-color: var(--brand-light-gray);
+            color: var(--brand-black);
+        }
+
+        .color-selector {
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .color-swatches {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .swatch-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        
+        /* Stylings for the swatches with images */
+        .swatch {
+            width: 50px;
+            height: 50px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+        .swatch.active {
+            border-color: var(--brand-red);
+            transform: scale(1.15);
+            box-shadow: 0 4px 20px rgba(228, 0, 0, 0.6);
+        }
+        .swatch:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        #colorNameDisplay {
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--brand-black);
+            margin-top: 15px;
+            margin-bottom: 20px;
+            height: 20px; /* To prevent content shift when the text changes */
+            transition: color 0.3s ease;
+        }
+        
+        /* Specific swatch styles with gradients for visual appeal */
+        .swatch.soul-red-crystal-metallic {
+            background: linear-gradient(145deg, #e40000 0%, #9f0000 100%); 
+        }
+        .swatch.machine-gray-metallic {
+            background: linear-gradient(145deg, #737b82 0%, #474f56 100%);
+        }
+        .swatch.snowflake-white-pearl-mica {
+            background: linear-gradient(145deg, #fefefe, #e8e8e8); 
+        }
+        .swatch.polymetal-gray-metallic {
+            background: linear-gradient(145deg, #a8adb2, #6f7478);
+        }
+        .swatch.deep-crystal-blue-mica {
+            background: linear-gradient(145deg, #293849 0%, #0f1a2a 100%); 
+        }
+        .swatch.jet-black-mica {
+            background: linear-gradient(145deg, #2f2f2f 0%, #0a0a0a 100%);
+        }
+        
+        .view-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            cursor: grab;
+            position: relative;
+        }
+
+        .view-container:active { cursor: grabbing; }
+
+        .view-container img {
+            width: 100%;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .view-container-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .view-container-overlay.hidden { opacity: 0; }
+
+        .view-container-overlay i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* --- Gallery Section --- */
+        .gallery-section {
+            padding: 100px 0;
+            background-color: var(--brand-dark-gray);
+            color: var(--brand-white);
+        }
+        .gallery-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--brand-white);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px; 
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1 / 1; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1); 
+        }
+        
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        /* --- GALLERY VIEWER MODAL STYLES --- */
+        .gallery-viewer {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            color: white;
+            flex-direction: column;
+        }
+        
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        .gallery-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+        }
+        .gallery-close {
+            font-size: 30px;
+            cursor: pointer;
+        }
+        .gallery-main {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .gallery-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 70%;
+            height: 100%;
+        }
+        .gallery-image-container img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+        .gallery-nav {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            padding: 20px;
+            user-select: none;
+        }
+        .gallery-prev { left: 20px; }
+        .gallery-next { right: 20px; }
+
+        /* Animation for elements on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive design adjustments */
+        @media (max-width: 1024px) {
+            .gallery-item.wide {
+                grid-column: span 1;
+            }
+            
+            .gallery-item.tall {
+                grid-row: span 1;
+                aspect-ratio: 16/9;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-section {
+                padding: 80px 0;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-image-container { 
+                width: 90%; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="nav-logo">
+                <img src="assets/Images/Logo/mazda-logo.png" alt="Brand Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#build-your-mazda">360° View</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#brochure">Brochure</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="build-view-section" id="build-your-mazda">
+            <h2 class="virtual-view-title animate-on-scroll">360° VIEW</h2>
+            <div id="build-viewer" class="view-container">
+                <div class="view-container-overlay">
+                    <i class="fas fa-hand-pointer"></i>
+                    <span>Click and Drag to Rotate</span>
+                </div>
+                <img src="assets/Build Your Mazda/Mazda3 HatchBack/Soul Red Crystal Metallic/001.jpg" alt="360 Build View">
+            </div>
+            <div class="color-selector">
+                <div id="colorSwatchesContainer" class="color-swatches">
+                    </div>
+                <div id="colorNameDisplay"></div>
+            </div>
+        </section>
+
+        <section class="gallery-section" id="gallery">
+            <h2 class="section-title animate-on-scroll">Gallery</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(0)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Front+View" alt="Mazda3 HB Front View">
+                    <div class="gallery-item-overlay">Sporty Front View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(1)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Side+Profile" alt="Mazda3 HB Side Profile">
+                    <div class="gallery-item-overlay">Sleek and Dynamic Profile</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(2)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Rear+View" alt="Mazda3 HB Rear View">
+                    <div class="gallery-item-overlay">Powerful Rear Design</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(3)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Cockpit" alt="Mazda3 HB Cockpit">
+                    <div class="gallery-item-overlay">Driver-Focused Cockpit</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(4)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Interior" alt="Mazda3 HB Interior">
+                    <div class="gallery-item-overlay">Refined and Modern Interior</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(5)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Infotainment" alt="Mazda3 HB Infotainment">
+                    <div class="gallery-item-overlay">Intuitive Infotainment System</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(6)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Headlights" alt="Mazda3 HB Headlights">
+                    <div class="gallery-item-overlay">Signature LED Headlights</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(7)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Badge" alt="Mazda3 HB Badge">
+                    <div class="gallery-item-overlay">Mazda3 HB Badge Detail</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openGallery(8)">
+                    <img src="https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Grille" alt="Mazda3 HB Grille">
+                    <div class="gallery-item-overlay">Distinctive Front Grille</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="galleryViewer" class="gallery-viewer">
+        <div class="gallery-header">
+            <div id="galleryCaption" class="gallery-caption"></div>
+            <span class="gallery-close" onclick="closeModal('galleryViewer')">&times;</span>
+        </div>
+        <div class="gallery-main">
+            <a class="gallery-nav gallery-prev" onclick="plusSlides(-1)">&#10094;</a>
+            <div class="gallery-image-container">
+                <img id="galleryImage" src="" alt="Gallery Image">
+            </div>
+            <a class="gallery-nav gallery-next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-bottom"><p>&copy; 2025 Your Brand. All Rights Reserved.</p></div>
+    </footer>
+<script src="./js/load-chat.js"></script>
+    <script>
+        // --- Gallery Data ---
+        const galleryImages = [
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Front+View', caption: 'Sporty Front View' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Side+Profile', caption: 'Sleek and Dynamic Profile' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Rear+View', caption: 'Powerful Rear Design' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Cockpit', caption: 'Driver-Focused Cockpit' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Interior', caption: 'Refined and Modern Interior' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Infotainment', caption: 'Intuitive Infotainment System' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Headlights', caption: 'Signature LED Headlights' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Badge', caption: 'Mazda3 HB Badge Detail' },
+            { src: 'https://placehold.co/800x600/323232/ffffff?text=Mazda3+HB+Grille', caption: 'Distinctive Front Grille' }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function openGallery(index = 0) {
+            currentSlideIndex = index;
+            updateGalleryView();
+            document.getElementById('galleryViewer').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function plusSlides(n) {
+            currentSlideIndex = (currentSlideIndex + n + galleryImages.length) % galleryImages.length;
+            updateGalleryView();
+        }
+
+        function updateGalleryView() {
+            document.getElementById('galleryImage').src = galleryImages[currentSlideIndex].src;
+            document.getElementById('galleryCaption').textContent = galleryImages[currentSlideIndex].caption;
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal('galleryViewer');
+            }
+            if (event.key === 'ArrowLeft') {
+                plusSlides(-1);
+            }
+            if (event.key === 'ArrowRight') {
+                plusSlides(1);
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // --- 360 VIRTUAL VIEW LOGIC ---
+        const colorsConfig = {
+            'soul-red-crystal-metallic': { name: 'Soul Red Crystal Metallic', folder: 'assets/Build Your Mazda/Mazda3 HatchBack/Soul Red Crystal Metallic/', amount: 24, extension: 'jpg' },
+            'machine-gray-metallic': { name: 'Machine Gray Metallic', folder: 'assets/Build Your Mazda/Mazda3 HatchBack/Machine Gray Metallic/', amount: 24, extension: 'jpg' },
+            'snowflake-white-pearl-mica': { name: 'Snowflake White Pearl Mica', folder: 'assets/Build Your Mazda/Mazda3 HatchBack/Snowflake White Pearl Mica/', amount: 24, extension: 'jpg' },
+            'polymetal-gray-metallic': { name: 'Polymetal Gray Metallic', folder: 'assets/Build Your Mazda/Mazda3 HatchBack/Polymetal Gray Metallic/', amount: 24, extension: 'jpg' },
+            'deep-crystal-blue-mica': { name: 'Deep Crystal Blue Mica', folder: 'assets/Build Your Mazda/Mazda3 HatchBack/Deep Crystal Blue Mica/', amount: 24, extension: 'jpg' },
+            'jet-black-mica': { name: 'Jet Black Mica', folder: 'assets/Build Your Mazda/Mazda3 HatchBack/Jet Black Mica/', amount: 24, extension: 'jpg' },
+        };
+        const buildViewer = document.getElementById('build-viewer');
+        const colorSwatchesContainer = document.getElementById('colorSwatchesContainer');
+        const colorNameDisplay = document.getElementById('colorNameDisplay');
+
+        // Function to create the 360 viewer
+        function create360Viewer(container, colorConfig) {
+            if (!container) return;
+
+            const image = container.querySelector('img');
+            const overlay = container.querySelector('.view-container-overlay');
+            
+            let isDragging = false;
+            let startX;
+            let startFrame;
+            let currentFrame = 1;
+            let interacted = false;
+
+            const preloadImages = () => {
+                for (let i = 1; i <= colorConfig.amount; i++) {
+                    const img = new Image();
+                    img.src = `${colorConfig.folder}${String(i).padStart(3, '0')}.${colorConfig.extension}`;
+                }
+            };
+
+            const updateImage = (frame) => {
+                const frameNumber = String(frame).padStart(3, '0');
+                image.src = `${colorConfig.folder}${frameNumber}.${colorConfig.extension}`;
+            };
+            
+            const onPointerDown = (e) => {
+                if (overlay && !interacted) {
+                    overlay.classList.add('hidden');
+                    interacted = true;
+                }
+                isDragging = true;
+                startX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+                startFrame = currentFrame;
+                container.style.cursor = 'grabbing';
+            };
+
+            const onPointerUp = () => {
+                isDragging = false;
+                container.style.cursor = 'grab';
+            };
+            
+            const onPointerMove = (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const currentX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+                const deltaX = currentX - startX;
+                
+                const sensitivity = container.clientWidth / currentConfig.amount;
+                const frameChange = Math.round(deltaX / sensitivity);
+                
+                // FIXED: This line now correctly adds the frame change for intuitive rotation
+                let newFrame = startFrame + frameChange;
+                
+                while (newFrame < 1) newFrame += currentConfig.amount;
+                while (newFrame > currentConfig.amount) newFrame -= currentConfig.amount;
+
+                if (newFrame !== currentFrame) {
+                    currentFrame = newFrame;
+                    updateImage(currentFrame);
+                }
+            };
+            
+            container.addEventListener('mousedown', onPointerDown);
+            window.addEventListener('mouseup', onPointerUp);
+            window.addEventListener('mousemove', onPointerMove);
+            
+            container.addEventListener('touchstart', onPointerDown, { passive: false });
+            window.addEventListener('touchend', onPointerUp);
+            window.addEventListener('touchmove', onPointerMove, { passive: false });
+
+            // Set a fallback image in case the 360 images are not found
+            image.onerror = () => {
+                image.src = "https://placehold.co/1200x675/000000/ffffff?text=Image+Not+Found";
+                console.error("360 view images not found. Please check your file paths and names.");
+            };
+
+            // Initial load
+            updateImage(1);
+            preloadImages();
+        }
+
+        // Function to generate color swatches and add event listeners
+        function setupColorSwatches() {
+            colorSwatchesContainer.innerHTML = '';
+            let initialColor;
+            let isFirst = true;
+
+            for (const colorKey in colorsConfig) {
+                const color = colorsConfig[colorKey];
+                const swatchContainer = document.createElement('div');
+                swatchContainer.classList.add('swatch-container');
+                
+                const swatch = document.createElement('div');
+                swatch.classList.add('swatch');
+                swatch.classList.add(colorKey);
+                swatch.dataset.color = colorKey;
+                
+                swatchContainer.appendChild(swatch);
+                colorSwatchesContainer.appendChild(swatchContainer);
+
+                if (isFirst) {
+                    initialColor = color;
+                    swatch.classList.add('active');
+                    colorNameDisplay.textContent = color.name;
+                    isFirst = false;
+                }
+
+                swatch.addEventListener('click', function() {
+                    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const clickedColor = colorsConfig[this.dataset.color];
+                    create360Viewer(buildViewer, clickedColor);
+                    colorNameDisplay.textContent = clickedColor.name;
+                });
+            }
+            
+            // Initial setup on page load
+            if (initialColor) {
+                create360Viewer(buildViewer, initialColor);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            setupColorSwatches();
+        });
+    </script>
+</body>
+</html>

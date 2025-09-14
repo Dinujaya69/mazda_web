@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Service</title>
+  <!-- Tailwind for the booking UI (blue palette preserved) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts & Icons: Inter (body/UI) + Montserrat (headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      /* Brand */
+      --brand-red: #e40000;
+      --brand-black: #0a0a0a;
+      --brand-white: #ffffff;
+      --brand-light-gray: #f8f8f8;
+      --transition-fast: 0.25s ease;
+      --header-h: 70px;
+
+      /* Mazda-MY Typography scale */
+      --ff-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+        sans-serif;
+      --ff-head: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto,
+        Arial, sans-serif;
+
+      --size-hero: 40px;
+      /* Display / Hero H1 (64 → 40) */
+      --size-h2: 28px;
+      /* Section H2 (40 → 28) */
+      --size-h3: 22px;
+      /* Subheading H3 (28 → 22) */
+      --size-lead: 18px;
+      /* Lead / big body (20 → 18) */
+      --size-body: 16px;
+      /* Body copy / lists */
+      --size-ui: 14.5px;
+      /* Buttons / tabs / small labels 14–15 */
+
+      --ui-track: 0.1em;
+      /* 0.08–0.12em letter-spacing */
+      --lh-body: 1.55;
+      /* paragraphs line-height */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--ff-body);
+      font-weight: 400;
+      line-height: var(--lh-body);
+      color: #333;
+      overflow-x: hidden;
+      background: #fff;
+    }
+
+    /* ===== Headings (enforce over Tailwind sizes) ===== */
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--ff-head) !important;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #111;
+    }
+
+    h2 {
+      font-size: var(--size-h2) !important;
+    }
+
+    h3 {
+      font-size: var(--size-h3) !important;
+    }
+
+    p {
+      font-size: var(--size-body);
+      line-height: var(--lh-body);
+    }
+
+    .section-title {
+      font-size: var(--size-h2);
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ===== Main Header ===== */
+    .main-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      height: 70px;
+      background: #0a0a0a;
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background var(--transition-fast),
+        height var(--transition-fast);
+    }
+
+    .main-header.scrolled {
+      background: rgba(10, 10, 10, 0.9);
+      height: 64px;
+    }
+
+    .main-header nav {
+      max-width: 1600px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .nav-logo img {
+      height: 28px;
+      display: block;
+      filter: invert(1);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      position: relative;
+      padding: 0.35rem 0;
+      display: inline-block;
+      font: 700 var(--size-ui) var(--ff-body);
+      letter-spacing: var(--ui-track);
+      text-transform: uppercase;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -6px;
+      height: 2px;
+      background: var(--brand-red);
+      transition: all 0.25s;
+    }
+
+    .nav-link:hover::after {
+      right: 0;
+    }
+
+    /* About mega */
+    .about-mega {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      background: #fff;
+      z-index: 1100;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      border-top: 1px solid #eee;
+      padding: 36px 60px;
+      display: none;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .about-mega.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-mega-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .about-col h4 {
+      font: 800 1.05rem var(--ff-head);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin: 6px 0 18px;
+    }
+
+    .about-col a {
+      display: block;
+      padding: 12px 0;
+      text-decoration: none;
+      color: #333;
+      font: 500 1.05rem var(--ff-body);
+    }
+
+    .about-col a:hover {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    /* Chat + contact */
+    .chat-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #e40000, #7a0f0f);
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(228, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 3000;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .chat-icon:hover {
+      transform: scale(1.05);
+    }
+
+    .chat-icon.is-hidden {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    .contact-form-container {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 700px;
+      max-width: 90vw;
+      max-height: 80vh;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      z-index: 3001;
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      border: 1px solid #e0e0e0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-form-container.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .contact-form-header {
+      background: #333;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .greeting-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .greeting-content p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .greeting-content h4 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #fff;
+      font-family: var(--ff-display);
+      letter-spacing: 0.06em;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      margin: 0;
+    }
+
+    .close-btn {
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #fff;
+      font-family: sans-serif;
+    }
+
+    .contact-form-body {
+      display: flex;
+      overflow: auto;
+    }
+
+    .form-column {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .details-column {
+      flex: 1;
+      padding: 20px;
+      background: #f8f8f8;
+      border-left: 1px solid #e0e0e0;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+      color: #444;
+      font-family: var(--ff-ui);
+      letter-spacing: var(--track-ui);
+      text-transform: uppercase;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: var(--ff-ui);
+      letter-spacing: var(--track-tight);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: #222;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .submit-button {
+      background: #222;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      background: #444;
+    }
+
+    .form-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 160px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #111;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 3002;
+    }
+
+    .form-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-toast.success {
+      background: #0f5132;
+    }
+
+    .form-toast.error {
+      background: #842029;
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #preloader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .logo-animation {
+      width: 250px;
+      animation: pulse 1s ease-in-out 1 forwards;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+    }
+
+    /* Owners full-width dropdown */
+    .full-width-dropdown {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 1095;
+      background: #fff;
+      padding: 32px 64px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.25s, visibility 0.25s, transform 0.25s;
+    }
+
+    .full-width-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .owners-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #111;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+
+    .owners-dropdown-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .owners-dropdown-item img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      transition: filter 0.25s;
+    }
+
+    .owners-dropdown-item:hover img {
+      filter: grayscale(0%);
+    }
+
+    .owners-dropdown-item h4 {
+      font: 800 0.95rem var(--ff-body);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Vehicles dropdown */
+    .vehicles-dropdown {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 1090;
+      display: flex;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+      padding-top: 90px;
+    }
+
+    .vehicles-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dropdown-close {
+      position: absolute;
+      top: 24px;
+      right: 36px;
+      font-size: 2rem;
+      color: #222;
+      cursor: pointer;
+    }
+
+    .dropdown-sidebar {
+      width: 300px;
+      padding: 40px;
+      border-right: 1px solid #e9e9e9;
+    }
+
+    .dropdown-sidebar ul {
+      list-style: none;
+    }
+
+    .dropdown-sidebar a {
+      display: block;
+      padding: 12px 0;
+      font: 800 0.9rem var(--ff-body);
+      text-decoration: none;
+      color: #666;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .dropdown-sidebar li.active a {
+      color: #000;
+    }
+
+    .dropdown-content {
+      flex: 1;
+      padding: 40px;
+      overflow: auto;
+    }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 40px;
+    }
+
+    .vehicle-item {
+      text-align: center;
+    }
+
+    .vehicle-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      margin-bottom: 18px;
+      transition: transform 0.25s;
+    }
+
+    .vehicle-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .vehicle-item h3 {
+      font-family: var(--ff-head) !important;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .vehicle-item .subtitle {
+      font-size: 0.95rem;
+      color: #666;
+      margin: 8px 0 16px;
+    }
+
+    .vehicle-item-links {
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+      margin-bottom: 10px;
+    }
+
+    .vehicle-item-links a {
+      font: 800 0.85rem var(--ff-body);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111;
+      text-decoration: none;
+      border-bottom: 2px solid #111;
+      padding-bottom: 2px;
+    }
+
+    .vehicle-item-links a:hover {
+      color: var(--brand-red);
+      border-color: var(--brand-red);
+    }
+
+    body.nav-open {
+      overflow: hidden;
+    }
+
+    /* ===== Hero (Mazda-MY scale) ===== */
+    .hero {
+      position: relative;
+      min-height: 46vh;
+      display: grid;
+      place-items: center;
+      background: var(--brand-black);
+      color: #fff;
+      text-align: center;
+      padding: 110px 20px 60px;
+    }
+
+    .hero-overline {
+      font: 600 var(--size-ui) var(--ff-body);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.95;
+    }
+
+    .hero-title {
+      font-family: var(--ff-head) !important;
+      font-weight: 800;
+      font-size: var(--size-hero);
+      letter-spacing: 0.01em;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 900px;
+      margin: 12px auto 22px;
+      color: #e5e7eb;
+      font-size: var(--size-lead);
+    }
+
+    .hero .btn {
+      padding: 12px 30px;
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      font: 600 var(--size-ui) var(--ff-body);
+      letter-spacing: var(--ui-track);
+      transition: all 0.25s;
+      margin: 0 10px;
+    }
+
+    .hero .btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--brand-black);
+      color: #fff;
+      padding: 80px 40px 30px;
+    }
+
+    .footer-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      padding: 50px 0 40px;
+    }
+
+    .footer-column h4 {
+      font: 800 1.1rem var(--ff-head);
+      margin-bottom: 20px;
+    }
+
+    .footer-column a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.25s;
+    }
+
+    .footer-column a:hover {
+      color: var(--brand-red);
+    }
+
+    .locations-wrapper {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .location-details-left,
+    .location-details-right {
+      flex: 1 1 250px;
+    }
+
+    .footer-tab {
+      width: 100%;
+      text-align: left;
+      background: #111;
+      color: #eee;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font: 800 var(--size-ui) var(--ff-body);
+      letter-spacing: var(--ui-track);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .footer-tab:hover {
+      background: #151515;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-tab-icon {
+      font-weight: 800;
+      transition: transform 0.25s;
+    }
+
+    .footer-tab[aria-expanded="true"] .footer-tab-icon {
+      transform: rotate(45deg);
+    }
+
+    .footer-tab-panel {
+      margin-top: 12px;
+      background: #0f0f0f;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .footer-contact-block h5 {
+      font: 700 0.95rem var(--ff-head);
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .footer-contact-block p {
+      margin: 3px 0;
+      color: #bbb;
+    }
+
+    .footer-contact-block a {
+      color: #ddd;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-contact-block a:hover {
+      color: var(--brand-red);
+    }
+
+    .footer-social-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 30px;
+      font-size: 2rem;
+    }
+
+    .footer-legal {
+      max-width: 1400px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .footer-legal a {
+      color: #888;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+
+    .footer-legal a:hover {
+      color: var(--brand-red);
+    }
+
+    /* ===== Booking UI tweaks (keep blue palette) ===== */
+    .card-container {
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .service-card {
+      transition: all 0.2s ease-in-out;
+    }
+
+    .service-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .date-box {
+      transition: all 0.2s ease-in-out;
+    }
+
+    .date-box:not(.bg-blue-500):not(.bg-gray-200):hover {
+      background-color: #f3f4f6;
+      transform: translateY(-2px);
+    }
+
+    .time-box {
+      transition: all 0.2s ease-in-out;
+    }
+
+    .time-box:hover {
+      background-color: #e5e7eb;
+    }
+
+    /* Added loading spinner styles */
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-header nav {
+        padding: 0 20px;
+      }
+
+      .about-mega {
+        padding: 28px 24px;
+      }
+
+      .about-mega-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="main-header" id="mainHeader">
+    <nav>
+      <a href="index.html" class="nav-logo">
+        <img src="assets/Images/Logo/Mazda nav and footer logo.png" alt="Brand Logo" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" id="vehicles-trigger" class="nav-link">Models</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li>
+          <a href="aboutus.html" id="about-trigger" class="nav-link">About Us</a>
+        </li>
+        <li><a href="#" id="owners-trigger" class="nav-link">Owners</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== About Us MEGA ===== -->
+  <div id="aboutMega" class="about-mega" aria-hidden="true">
+    <div class="about-mega-inner">
+      <div class="about-col">
+        <h4>About Mazda</h4>
+        <a href="aboutus.html#philosophy">Our Philosophy</a>
+        <a href="aboutus.html#story">The Mazda Story</a>
+        <a href="aboutus.html#innovation">Innovation &amp; Technology</a>
+      </div>
+      <div class="about-col">
+        <h4>Career</h4>
+        <a href="careers.html#openings">Current Openings</a>
+        <a href="careers.html#life-at-mazda">Life at Mazda</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Owners Full-width Dropdown ===== -->
+  <div class="full-width-dropdown" id="ownersDropdown">
+    <a href="owners-parts.html" class="owners-dropdown-item">
+      <img src="assets/Images/OWNERS%20TAB/icon_parts.png" alt="Parts"
+        onerror="this.src='https://placehold.co/180x180?text=Parts'" />
+      <h4>Parts</h4>
+    </a>
+    <a href="warranty.html" class="owners-dropdown-item">
+      <img src="assets/Images/OWNERS%20TAB/icon_warranty.png" alt="Warranty"
+        onerror="this.src='https://placehold.co/180x180?text=Warranty'" />
+      <h4>Warranty</h4>
+    </a>
+    <a href="our-locations.html" class="owners-dropdown-item">
+      <img src="assets/Images/OWNERS%20TAB/icon_find_a_dealer.png" alt="Our Locations"
+        onerror="this.src='https://placehold.co/180x180?text=Locations'" />
+      <h4>Our Locations</h4>
+    </a>
+  </div>
+
+  <!-- ===== Vehicles Dropdown ===== -->
+  <div class="vehicles-dropdown" id="vehiclesDropdown">
+    <div class="dropdown-close" id="vehiclesClose">
+      <i class="fa-solid fa-times"></i>
+    </div>
+    <div class="dropdown-sidebar">
+      <ul>
+        <li class="active"><a href="#" data-filter="all">All Models</a></li>
+        <li><a href="#" data-filter="suv">SUV Range</a></li>
+        <li><a href="#" data-filter="car">Sedan & Hatch Range</a></li>
+        <li><a href="#" data-filter="pickup">Utility Range</a></li>
+      </ul>
+    </div>
+    <div class="dropdown-content">
+      <div class="vehicle-grid" id="vehicleGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div>
+      <div class="hero-overline">Service</div>
+      <h1 class="hero-title">Service &amp; Maintenance</h1>
+      <p>
+        Genuine care by certified technicians. Book online in minutes — choose
+        your preferred location, date, and time.
+      </p>
+      <a href="#booking" class="btn">Start Booking</a>
+      <a href="#locations" class="btn">View Locations</a>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING ===== -->
+  <section id="booking" class="bg-gray-100 py-10 px-4">
+    <div id="booking-app" class="card-container w-full max-w-2xl mx-auto p-8 md:p-12">
+      <div class="text-center mb-8">
+        <h2 class="section-title text-gray-800">Book a Service</h2>
+        <p id="sub-header" class="text-gray-500 mt-2">
+          Select a location to get started.
+        </p>
+        <div class="flex justify-center items-center mt-6 space-x-2">
+          <div id="step-1-dot" class="w-3 h-3 rounded-full bg-blue-500 transition-colors"></div>
+          <div class="w-10 h-1 bg-gray-200 rounded-full"></div>
+          <div id="step-2-dot" class="w-3 h-3 rounded-full bg-gray-300 transition-colors"></div>
+          <div class="w-10 h-1 bg-gray-200 rounded-full"></div>
+          <div id="step-3-dot" class="w-3 h-3 rounded-full bg-gray-300 transition-colors"></div>
+          <div class="w-10 h-1 bg-gray-200 rounded-full"></div>
+          <div id="step-4-dot" class="w-3 h-3 rounded-full bg-gray-300 transition-colors"></div>
+        </div>
+      </div>
+      <div id="step-content"></div>
+    </div>
+  </section>
+
+  <!-- ===== LOCATIONS ===== -->
+  <section id="locations" class="py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-title text-gray-800">Our Service Locations</h2>
+      <p class="text-gray-500 text-center mt-2 mb-8" style="font-size: var(--size-lead)">
+        Choose the location most convenient for you.
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Peliyagoda -->
+        <div class="card-container p-6">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3>HEAD OFFICE — PELIYAGODA</h3>
+              <p class="text-gray-600 mt-1">
+                SHOWROOM, SERVICE CENTER &amp; SPARE PARTS
+              </p>
+              <p class="text-gray-600 mt-1">
+                No 449, Negambo Road, Peliyagoda, Sri Lanka.
+              </p>
+              <p class="text-gray-600 mt-1">
+                <strong>Phone:</strong>
+                <a href="tel:+94117699555" class="text-blue-600 hover:underline">0117 699 555</a>
+              </p>
+              <p class="text-gray-600">
+                <strong>Email:</strong>
+                <a href="mailto:info@mazdalanka.lk" class="text-blue-600 hover:underline">info@mazdalanka.lk</a>
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=No+449%2C+Negambo+Road%2C+Peliyagoda%2C+Sri+Lanka"
+                target="_blank" class="inline-flex items-center mt-3 text-blue-600 hover:underline">
+                <i class="fa-solid fa-map-location-dot mr-2"></i> Open in
+                Google Maps
+              </a>
+            </div>
+          </div>
+          <div class="mt-5 rounded-xl overflow-hidden border border-gray-200">
+            <iframe title="Peliyagoda Map"
+              src="https://www.google.com/maps?q=No%20449,%20Negambo%20Road,%20Peliyagoda,%20Sri%20Lanka&output=embed"
+              width="100%" height="320" style="border: 0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Battaramulla -->
+        <div class="card-container p-6">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3>COLONIAL MOTORS — BATTARAMULLA</h3>
+              <p class="text-gray-600 mt-1">
+                SERVICE CENTER &amp; SPARE PARTS
+              </p>
+              <p class="text-gray-600 mt-1">
+                No 41/35, Nagahamulla road, Thalangama south, Pelawaththa,
+                Baththaramulla, Sri Lanka.
+              </p>
+              <p class="text-gray-600 mt-1">
+                <strong>Phone:</strong>
+                <a href="tel:+9412785800" class="text-blue-600 hover:underline">0112 785 800</a>
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=No%2041%2F35%2C%20Nagahamulla%20road%2C%20Thalangama%20south%2C%20Pelawaththa%2C%20Baththaramulla%20Sri%20Lanka"
+                target="_blank" class="inline-flex items-center mt-3 text-blue-600 hover:underline">
+                <i class="fa-solid fa-map-location-dot mr-2"></i> Open in
+                Google Maps
+              </a>
+            </div>
+          </div>
+          <div class="mt-5 rounded-xl overflow-hidden border border-gray-200">
+            <iframe title="Battaramulla Map"
+              src="https://www.google.com/maps?q=No%2041%2F35,%20Nagahamulla%20road,%20Thalangama%20south,%20Pelawaththa,%20Baththaramulla%20Sri%20Lanka&output=embed"
+              width="100%" height="320" style="border: 0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== FOOTER (same structure as CX-3; no contact form icon) ===== -->
+  <footer id="footer" data-theme="dark">
+    <div class="footer-main">
+      <div class="footer-column">
+        <h4>Explore Mazda</h4>
+        <ul>
+          <li><a href="who-we-are.html">Who We Are</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="parts.html">Parts</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Book a Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Our Locations</h4>
+        <p><strong>HEAD OFFICE SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</strong><br>No 449, Negambo Road, Peliyagoda,
+          Sri Lanka.</p>
+        <p><strong>Colonial Motors (Ceylon) Ltd SERVICE CENTER &amp; SPARE PARTS</strong><br>No 41/35, Nagahamulla road,
+          Thalangama south, Pelawaththa, Baththaramulla, Sri Lanka.</p>
+      </div>
+  
+      <div class="footer-column">
+        <button class="footer-tab" aria-expanded="false" aria-controls="contact-details-panel">
+          Contact Details <span class="footer-tab-icon">+</span>
+        </button>
+        <div id="contact-details-panel" class="footer-tab-panel" hidden>
+          <div class="footer-contact-block">
+            <h5>HEAD OFFICE</h5>
+            <p>SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</p>
+            <p><strong>Phone:</strong> <a href="tel:+94117699555">0117 699 555</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+          </div>
+  
+          <div class="footer-contact-block">
+            <h5>Colonial Motors (Ceylon) Ltd</h5>
+            <p>SERVICE CENTER &amp; SPARE PARTS</p>
+            <p><strong>Phone:</strong> <a href="tel:+9412785800">0112 785 800</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="footer-social-section">
+      <h4>FOLLOW US</h4>
+      <div class="footer-social-icons">
+        <a href="https://www.facebook.com/MazdaLanka/" target="_blank" rel="noopener" aria-label="Facebook"><i
+            class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/mazda_lanka/" target="_blank" rel="noopener" aria-label="Instagram"><i
+            class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  
+    <div class="footer-legal">
+      <p>| <a href="terms-and-conditions.html">TERMS & CONDITIONS</a> |</p>
+      <p class="copyright">© 2025 Mazda. All rights reserved. Specifications, features, equipment, options and prices
+        subject to change without notice.</p>
+    </div>
+  </footer>
+  <div id="map-modal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl w-11/12 max-w-2xl relative">
+      <button id="close-map-btn" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-2xl leading-none"
+        aria-label="Close">
+        &times;
+      </button>
+      <h2 id="map-title" class="section-title mb-4" style="text-align: left">
+        Location Map
+      </h2>
+      <div class="rounded-xl overflow-hidden border border-gray-200">
+        <iframe id="map-iframe" src="" width="100%" height="420" style="border: 0" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+<script src="./js/load-chat.js"></script>
+  <script>
+    /* ===== Header & dropdown interactions ===== */
+    const mainHeader = document.getElementById("mainHeader");
+    function updateHeader() {
+      mainHeader.classList.toggle("scrolled", window.scrollY > 8);
+      const h = mainHeader.getBoundingClientRect().height || 70;
+      document.documentElement.style.setProperty("--header-h", h + "px");
+    }
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    window.addEventListener("resize", updateHeader, { passive: true });
+    window.addEventListener("load", updateHeader);
+
+    // About mega
+    const aboutTrigger = document.getElementById("about-trigger");
+    const aboutMega = document.getElementById("aboutMega");
+    const ownersDropdown = document.getElementById("ownersDropdown");
+    const vehiclesDropdown = document.getElementById("vehiclesDropdown");
+    function closeAbout() {
+      aboutMega.classList.remove("active");
+      aboutMega.setAttribute("aria-hidden", "true");
+    }
+    if (aboutTrigger) {
+      aboutTrigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        ownersDropdown.classList.remove("active");
+        vehiclesDropdown.classList.remove("active");
+        aboutMega.classList.toggle("active");
+        aboutMega.setAttribute(
+          "aria-hidden",
+          aboutMega.classList.contains("active") ? "false" : "true"
+        );
+      });
+      document.addEventListener("click", (e) => {
+        if (
+          aboutMega.classList.contains("active") &&
+          !aboutMega.contains(e.target) &&
+          !aboutTrigger.contains(e.target)
+        ) {
+          closeAbout();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAbout();
+      });
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (aboutMega.classList.contains("active")) closeAbout();
+        },
+        { passive: true }
+      );
+    }
+
+    // Owners dropdown
+    const ownersTrigger = document.getElementById("owners-trigger");
+    function closeOwners() {
+      ownersDropdown.classList.remove("active");
+    }
+    if (ownersTrigger) {
+      ownersTrigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAbout();
+        vehiclesDropdown.classList.remove("active");
+        ownersDropdown.classList.toggle("active");
+      });
+      document.addEventListener("click", (e) => {
+        if (
+          ownersDropdown.classList.contains("active") &&
+          !ownersDropdown.contains(e.target) &&
+          !ownersTrigger.contains(e.target)
+        )
+          closeOwners();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeOwners();
+      });
+    }
+
+    // Vehicles dropdown
+    const vehiclesTrigger = document.getElementById("vehicles-trigger");
+    const vehiclesClose = document.getElementById("vehiclesClose");
+    const grid = document.getElementById("vehicleGrid");
+    const filterLinks = document.querySelectorAll(".dropdown-sidebar a");
+
+    const allVehicles = [
+      {
+        name: "Mazda CX-3",
+        subtitle: "Compact Crossover",
+        category: "suv",
+        img: "assets/Images/VehiclesWebImages/cx-3%20Original.png",
+        explore: "cx3-detail.html",
+        build: "#",
+      },
+      {
+        name: "Mazda CX-5",
+        subtitle: "Dynamic Crossover",
+        category: "suv",
+        img: "assets/Images/VehiclesWebImages/cx-5%20Original.png",
+        explore: "cx5-detail.html",
+        build: "#",
+      },
+      {
+        name: "Mazda CX-60",
+        subtitle: "Performance SUV",
+        category: "suv",
+        img: "assets/Images/VehiclesWebImages/cx-60%20Original.png",
+        explore: "cx60-detail.html",
+        build: "Buildyourcx60.html",
+      },
+      {
+        name: "Mazda2 Hatchback",
+        subtitle: "Agile Hatchback",
+        category: "car",
+        img: "assets/Images/VehiclesWebImages/Mazda-2%20HatchBack%20Original.png",
+        explore: "mazda2-hatch-detail.html",
+        build: "#",
+      },
+      {
+        name: "Mazda2 Sedan",
+        subtitle: "Elegant Sedan",
+        category: "car",
+        img: "assets/Images/VehiclesWebImages/Mazda2%20Original.png",
+        explore: "mazda2-sedan-detail.html",
+        build: "#",
+      },
+      {
+        name: "Mazda3 Sedan",
+        subtitle: "Sophisticated Sedan",
+        category: "car",
+        img: "assets/Images/VehiclesWebImages/m3-sdn.png",
+        explore: "mazda3-detail.html",
+        build: "#",
+      },
+      {
+        name: "Mazda BT-50",
+        subtitle: "Rugged Utility",
+        category: "pickup",
+        img: "assets/Images/VehiclesWebImages/BT-50%20Original.webp",
+        explore: "bt50-detail.html",
+        build: "#",
+      },
+    ];
+
+    function populateVehicles(filter = "all") {
+      grid.innerHTML = "";
+      const list =
+        filter === "all"
+          ? allVehicles
+          : allVehicles.filter((v) => v.category === filter);
+      list.forEach((v) => {
+        grid.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="vehicle-item" data-category="${v.category}">
+            <a href="${v.explore}">
+              <img src="${v.img}" alt="${v.name
+          }" onerror="this.src='https://placehold.co/600x300/cccccc/333333?text=${encodeURIComponent(
+            v.name
+          )}'">
+            </a>
+            <h3>${v.name}</h3>
+            <p class="subtitle">${v.subtitle}</p>
+            <div class="vehicle-item-links">
+              <a href="${v.explore}">Explore</a><a href="${v.build}">Build</a>
+            </div>
+          </div>`
+        );
+      });
+    }
+    function openVehicles() {
+      closeAbout();
+      ownersDropdown.classList.remove("active");
+      vehiclesDropdown.classList.add("active");
+      document.body.classList.add("nav-open");
+      populateVehicles("all");
+      filterLinks.forEach((l) => l.parentElement.classList.remove("active"));
+      filterLinks[0].parentElement.classList.add("active");
+    }
+    function closeVehicles() {
+      vehiclesDropdown.classList.remove("active");
+      document.body.classList.remove("nav-open");
+    }
+    vehiclesTrigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      openVehicles();
+    });
+    vehiclesClose.addEventListener("click", closeVehicles);
+    document.addEventListener("click", (e) => {
+      if (
+        vehiclesDropdown.classList.contains("active") &&
+        !vehiclesDropdown.contains(e.target) &&
+        !vehiclesTrigger.contains(e.target)
+      )
+        closeVehicles();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeVehicles();
+    });
+    filterLinks.forEach((link) =>
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        filterLinks.forEach((l) =>
+          l.parentElement.classList.remove("active")
+        );
+        link.parentElement.classList.add("active");
+        populateVehicles(link.dataset.filter);
+      })
+    );
+
+    /* ===== Booking App ===== */
+    const services = [
+      {
+        name: "Consultation",
+        description: "Discuss your needs with an expert.",
+        price: "$0",
+        duration: "30 min",
+      },
+      {
+        name: "Full Service",
+        description: "Comprehensive maintenance and check-up.",
+        price: "$150",
+        duration: "2 hours",
+      },
+      {
+        name: "Repair & Diagnostic",
+        description: "Identify and fix issues with your product.",
+        price: "$75",
+        duration: "1 hour",
+      },
+    ];
+
+    const locations = [
+      {
+        name: "BATTARAMULLA",
+        address:
+          "No 41/35, Nagahamulla road, Thalangama south, Pelawaththa, Baththaramulla, Sri Lanka.",
+        mapUrl:
+          "https://www.google.com/maps?q=No%2041%2F35,%20Nagahamulla%20road,%20Thalangama%20south,%20Pelawaththa,%20Baththaramulla%20Sri%20Lanka&output=embed",
+      },
+      {
+        name: "PELIYAGODA",
+        address: "No 449, Negambo Road, Peliyagoda, Sri Lanka.",
+        mapUrl:
+          "https://www.google.com/maps?q=No%20449,%20Negambo%20Road,%20Peliyagoda,%20Sri%20Lanka&output=embed",
+      },
+    ];
+
+    const weeklySchedule = {
+      0: "Closed",
+      1: ["8:30 AM - 5:00 PM"],
+      2: ["8:30 AM - 5:00 PM"],
+      3: ["8:30 AM - 5:00 PM"],
+      4: ["8:30 AM - 5:00 PM"],
+      5: ["8:30 AM - 5:00 PM"],
+      6: ["8:30 AM - 1:00 PM"],
+    };
+
+    const closedDates = ["2025-12-25", "2026-01-01"];
+
+    const availableTimeSlots = {
+      "8:30 AM - 5:00 PM": [
+        "9:00 AM",
+        "10:30 AM",
+        "1:00 PM",
+        "2:30 PM",
+        "4:00 PM",
+      ],
+      "8:30 AM - 1:00 PM": ["9:00 AM", "10:30 AM", "11:30 AM"],
+    };
+
+    const stepContent = document.getElementById("step-content");
+    const subHeader = document.getElementById("sub-header");
+    const stepDots = [
+      document.getElementById("step-1-dot"),
+      document.getElementById("step-2-dot"),
+      document.getElementById("step-3-dot"),
+      document.getElementById("step-4-dot"),
+    ];
+
+    let bookingState = {
+      currentStep: 1,
+      selectedLocation: null,
+      selectedService: null,
+      selectedDate: null,
+      selectedTime: null,
+      user: {
+        name: "",
+        email: "",
+        phone: "",
+        vehicleModel: "",
+        manufacturedYear: "",
+        registrationNo: "",
+      },
+    };
+
+    function renderStep() {
+      stepDots.forEach((dot, index) => {
+        if (index < bookingState.currentStep) {
+          dot.classList.remove("bg-gray-300");
+          dot.classList.add("bg-blue-500");
+        } else {
+          dot.classList.remove("bg-blue-500");
+          dot.classList.add("bg-gray-300");
+        }
+      });
+
+      switch (bookingState.currentStep) {
+        case 1:
+          return renderStep1();
+        case 2:
+          return renderStep2();
+        case 3:
+          return renderStep3();
+        case 4:
+          return renderStep4();
+        case 5:
+          return renderStep5();
+        case 6:
+          return renderStep6();
+      }
+    }
+
+    function renderStep1() {
+      subHeader.textContent = "Select a location to get started.";
+      const today = new Date();
+      const todayDay = today.getDay();
+      const todayOpenHours = weeklySchedule[todayDay];
+      let hoursText = "";
+      if (todayOpenHours === "Closed") {
+        const nextOpen = new Date(today);
+        nextOpen.setDate(today.getDate() + ((1 - today.getDay() + 7) % 7));
+        hoursText = `Closed. Opens 8:30 AM on ${nextOpen.toLocaleDateString(
+          "en-US",
+          { weekday: "short" }
+        )}`;
+      } else {
+        hoursText = `Open. Closes ${todayOpenHours[0]
+          .split("-")[1]
+          .trim()} today.`;
+      }
+
+      stepContent.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${locations
+          .map(
+            (location) => `
+            <div class="service-card p-6 border border-gray-200 rounded-xl flex flex-col items-center text-center space-y-4 cursor-pointer hover:bg-gray-50 transition-colors">
+              <h3>${location.name}</h3>
+              <p class="text-sm text-gray-500">${location.address}</p>
+              <button class="view-map-btn px-4 py-2 rounded-full text-sm text-gray-600 font-semibold border border-gray-300 transition-colors hover:bg-gray-200" data-map="${encodeURIComponent(
+              location.mapUrl
+            )}" data-title="${location.name}">
+                View on Map
+              </button>
+              <button class="select-location-btn px-6 py-3 w-full rounded-full bg-blue-500 text-white font-semibold transition-colors hover:bg-blue-600" data-location="${location.name
+              }">
+                Select Location
+              </button>
+            </div>
+          `
+          )
+          .join("")}
+        </div>
+        <div class="mt-8 p-6 bg-gray-50 rounded-xl card-container">
+          <p class="font-semibold text-gray-800 mb-2">Hours</p>
+          <div class="flex items-center text-sm text-gray-500 mb-4">
+            <i class="fa-regular fa-clock mr-2 text-gray-400"></i>
+            <span>${hoursText}</span>
+          </div>
+          <ul class="text-sm text-gray-500">
+            ${Object.keys(weeklySchedule)
+          .map(
+            (day) => `
+              <li class="flex justify-between py-1">
+                <span>${[
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+              ][day]
+              }</span>
+                <span>${weeklySchedule[day] === "Closed"
+                ? "Closed"
+                : weeklySchedule[day][0]
+              }</span>
+              </li>
+            `
+          )
+          .join("")}
+          </ul>
+        </div>
+      `;
+
+      document.querySelectorAll(".select-location-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const name = e.currentTarget.dataset.location;
+          bookingState.selectedLocation = locations.find(
+            (l) => l.name === name
+          );
+          bookingState.currentStep = 2;
+          renderStep();
+        });
+      });
+      document.querySelectorAll(".view-map-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const url = decodeURIComponent(e.currentTarget.dataset.map);
+          const title = e.currentTarget.dataset.title;
+          showMapModal(title, url);
+        });
+      });
+    }
+
+    function renderStep2() {
+      subHeader.textContent = `Select a service at ${bookingState.selectedLocation.name}`;
+      stepContent.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${services
+          .map(
+            (service) => `
+            <div class="service-card p-6 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 flex items-center space-x-4" data-service="${service.name}">
+              <svg class="w-10 h-10 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
+              <div>
+                <h3>${service.name}</h3>
+                <p class="text-sm text-gray-500">${service.description}</p>
+                <div class="flex items-center text-sm text-gray-400 mt-2 space-x-2">
+                  <span>${service.duration}</span><span>&bull;</span><span>${service.price}</span>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join("")}
+        </div>
+        <div class="flex justify-start mt-8">
+          <button id="back-button" class="px-6 py-3 rounded-full text-gray-600 font-semibold transition-colors hover:bg-gray-200">Back</button>
+        </div>
+      `;
+      document.querySelectorAll("[data-service]").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          const name = e.currentTarget.dataset.service;
+          bookingState.selectedService = services.find(
+            (s) => s.name === name
+          );
+          bookingState.currentStep = 3;
+          bookingState.selectedDate = null;
+          bookingState.selectedTime = null;
+          renderStep();
+        });
+      });
+      document.getElementById("back-button").addEventListener("click", () => {
+        bookingState.currentStep = 1;
+        renderStep();
+      });
+    }
+
+    function renderStep3() {
+      subHeader.textContent = `Schedule your ${bookingState.selectedService.name}`;
+      const today = new Date();
+      const todayMid = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+      ); // robust midnight
+      const year = bookingState.selectedDate
+        ? bookingState.selectedDate.getFullYear()
+        : today.getFullYear();
+      const month = bookingState.selectedDate
+        ? bookingState.selectedDate.getMonth()
+        : today.getMonth();
+      const firstDay = new Date(year, month, 1);
+      const numDays = new Date(year, month + 1, 0).getDate();
+      const startingDayOfWeek = firstDay.getDay();
+      let calendarHTML = "";
+      for (let i = 0; i < startingDayOfWeek; i++) {
+        calendarHTML += `<div class="p-4"></div>`;
+      }
+      for (let day = 1; day <= numDays; day++) {
+        const currentDate = new Date(year, month, day);
+        const isSelected =
+          bookingState.selectedDate &&
+          bookingState.selectedDate.toDateString() ===
+          currentDate.toDateString();
+        const isPast = currentDate < todayMid;
+        const formatted = currentDate.toISOString().slice(0, 10);
+        const isClosed =
+          closedDates.includes(formatted) ||
+          weeklySchedule[currentDate.getDay()] === "Closed";
+        let dayClass = "";
+        if (isPast || isClosed) {
+          dayClass = "bg-gray-200 text-gray-400 cursor-not-allowed";
+        } else if (isSelected) {
+          dayClass = "bg-blue-500 text-white";
+        } else {
+          dayClass = "bg-white text-gray-700";
+        }
+        calendarHTML += `
+          <div class="date-box p-4 rounded-xl cursor-pointer ${dayClass}"
+               data-date="${currentDate.toISOString()}" data-is-past="${isPast}" data-is-closed="${isClosed}">
+            <span class="font-bold text-xl">${day}</span>
+          </div>`;
+      }
+      stepContent.innerHTML = `
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <button id="prev-month" class="p-2 rounded-full text-gray-600 hover:bg-gray-200" aria-label="Previous month">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <h2 class="section-title" style="margin:0">${new Date(
+        year,
+        month
+      ).toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+      })}</h2>
+            <button id="next-month" class="p-2 rounded-full text-gray-600 hover:bg-gray-200" aria-label="Next month">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+          <div class="grid grid-cols-7 text-center font-semibold text-gray-500"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+          <div class="grid grid-cols-7 gap-2 mt-2 text-center">${calendarHTML}</div>
+          <div class="flex justify-between mt-8">
+            <button id="back-button" class="px-6 py-3 rounded-full text-gray-600 font-semibold transition-colors hover:bg-gray-200">Back</button>
+            <button id="next-button" class="px-6 py-3 rounded-full bg-blue-500 text-white font-semibold transition-colors hover:bg-blue-600 ${!bookingState.selectedDate ? "opacity-50 cursor-not-allowed" : ""
+        }" ${!bookingState.selectedDate ? "disabled" : ""}>Next</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("prev-month").addEventListener("click", () => {
+        const newDate = new Date(year, month, 1);
+        newDate.setMonth(newDate.getMonth() - 1);
+        bookingState.selectedDate = newDate;
+        renderStep();
+      });
+      document.getElementById("next-month").addEventListener("click", () => {
+        const newDate = new Date(year, month, 1);
+        newDate.setMonth(newDate.getMonth() + 1);
+        bookingState.selectedDate = newDate;
+        renderStep();
+      });
+      document.querySelectorAll(".date-box").forEach((box) => {
+        if (
+          box.dataset.isPast === "false" &&
+          box.dataset.isClosed === "false"
+        ) {
+          box.addEventListener("click", (e) => {
+            const selectedDate = new Date(e.currentTarget.dataset.date);
+            bookingState.selectedTime = null;
+            bookingState.selectedDate = selectedDate;
+            renderStep();
+          });
+        }
+      });
+      document.getElementById("back-button").addEventListener("click", () => {
+        bookingState.currentStep = 2;
+        renderStep();
+      });
+      document.getElementById("next-button").addEventListener("click", () => {
+        bookingState.currentStep = 4;
+        renderStep();
+      });
+    }
+
+    function renderStep4() {
+      subHeader.textContent = `Choose a time on ${bookingState.selectedDate.toLocaleDateString(
+        "en-US",
+        { month: "short", day: "numeric", weekday: "short" }
+      )}`;
+      const dayOfWeek = bookingState.selectedDate.getDay();
+      const openHours = weeklySchedule[dayOfWeek];
+      let timeSlotsHTML = "",
+        openHoursText = "";
+      if (openHours === "Closed") {
+        openHoursText = "Closed";
+        timeSlotsHTML =
+          '<div class="text-center text-gray-500 text-lg py-8">We are closed on this day.</div>';
+      } else {
+        openHoursText = openHours.join(" and ");
+        for (const range of openHours) {
+          const slots = availableTimeSlots[range] || [];
+          timeSlotsHTML += slots
+            .map((time) => {
+              const isSelected = bookingState.selectedTime === time;
+              return `<div class="time-box p-4 rounded-xl border border-gray-200 cursor-pointer ${isSelected
+                  ? "bg-blue-500 text-white"
+                  : "bg-white text-gray-800"
+                }" data-time="${time}"><span class="font-medium">${time}</span></div>`;
+            })
+            .join("");
+        }
+      }
+      stepContent.innerHTML = `
+        <div>
+          <div class="text-center text-gray-500 mb-6"><p>Open: ${openHoursText}</p></div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">${timeSlotsHTML}</div>
+          <div class="flex justify-between mt-8">
+            <button id="back-button" class="px-6 py-3 rounded-full text-gray-600 font-semibold transition-colors hover:bg-gray-200">Back</button>
+            <button id="next-button" class="px-6 py-3 rounded-full bg-blue-500 text-white font-semibold transition-colors hover:bg-blue-600 ${!bookingState.selectedTime ? "opacity-50 cursor-not-allowed" : ""
+        }" ${!bookingState.selectedTime ? "disabled" : ""}>Next</button>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll(".time-box").forEach((box) => {
+        box.addEventListener("click", (e) => {
+          bookingState.selectedTime = e.currentTarget.dataset.time;
+          renderStep();
+        });
+      });
+      document.getElementById("back-button").addEventListener("click", () => {
+        bookingState.currentStep = 3;
+        renderStep();
+      });
+      document.getElementById("next-button").addEventListener("click", () => {
+        bookingState.currentStep = 5;
+        renderStep();
+      });
+    }
+
+    function renderStep5() {
+      subHeader.textContent = "Your Information";
+      stepContent.innerHTML = `
+        <div class="space-y-6">
+          <div id="booking-summary" class="bg-gray-50 p-4 rounded-xl mb-6">
+            <h4 class="font-bold text-gray-800 mb-2" style="font-family:var(--ff-head);font-size:var(--size-h3)">Booking Summary</h4>
+            <p class="text-sm text-gray-600">
+              Location: <strong>${bookingState.selectedLocation.name
+        }</strong><br>
+              Service: <strong>${bookingState.selectedService.name}</strong><br>
+              Date: <strong>${bookingState.selectedDate.toLocaleDateString(
+          "en-US",
+          { year: "numeric", month: "long", day: "numeric" }
+        )}</strong><br>
+              Time: <strong>${bookingState.selectedTime}</strong>
+            </p>
+          </div>
+          <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl relative mb-4" role="alert">
+            <span class="block sm:inline">Please fill out all required fields.</span>
+          </div>
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+            <input id="name" type="text" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="John Doe" value="${bookingState.user.name
+        }">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+            <input id="email" type="email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="john.doe@example.com" value="${bookingState.user.email
+        }">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+            <input id="phone" type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="+94 ..." value="${bookingState.user.phone
+        }">
+          </div>
+          <div>
+            <label for="vehicleModel" class="block text-sm font-medium text-gray-700 mb-1">Vehicle Model</label>
+            <input id="vehicleModel" type="text" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., Mazda 3 Sedan" value="${bookingState.user.vehicleModel
+        }">
+          </div>
+          <div>
+            <label for="manufacturedYear" class="block text-sm font-medium text-gray-700 mb-1">Manufactured Year</label>
+            <input id="manufacturedYear" type="text" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 2020" value="${bookingState.user.manufacturedYear
+        }">
+          </div>
+          <div>
+            <label for="registrationNo" class="block text-sm font-medium text-gray-700 mb-1">Registration No</label>
+            <input id="registrationNo" type="text" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., ABC-1234" value="${bookingState.user.registrationNo
+        }">
+          </div>
+          <div class="flex justify-between mt-8">
+            <button id="back-button" class="px-6 py-3 rounded-full text-gray-600 font-semibold transition-colors hover:bg-gray-200">Back</button>
+            <button id="confirm-button" class="px-6 py-3 rounded-full bg-blue-500 text-white font-semibold transition-colors hover:bg-blue-600">
+              <span id="confirm-text">Confirm Booking</span>
+              <span id="confirm-spinner" class="loading-spinner hidden ml-2"></span>
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById("back-button").addEventListener("click", () => {
+        bookingState.currentStep = 4;
+        renderStep();
+      });
+      document
+        .getElementById("confirm-button")
+        .addEventListener("click", async () => {
+          bookingState.user.name = document
+            .getElementById("name")
+            .value.trim();
+          bookingState.user.email = document
+            .getElementById("email")
+            .value.trim();
+          bookingState.user.phone = document
+            .getElementById("phone")
+            .value.trim();
+          bookingState.user.vehicleModel = document
+            .getElementById("vehicleModel")
+            .value.trim();
+          bookingState.user.manufacturedYear = document
+            .getElementById("manufacturedYear")
+            .value.trim();
+          bookingState.user.registrationNo = document
+            .getElementById("registrationNo")
+            .value.trim();
+          const u = bookingState.user;
+          if (
+            !u.name ||
+            !u.email ||
+            !u.phone ||
+            !u.vehicleModel ||
+            !u.manufacturedYear ||
+            !u.registrationNo
+          ) {
+            document
+              .getElementById("error-message")
+              .classList.remove("hidden");
+            return;
+          }
+          document.getElementById("error-message").classList.add("hidden");
+
+          const confirmButton = document.getElementById("confirm-button");
+          const confirmText = document.getElementById("confirm-text");
+          const confirmSpinner = document.getElementById("confirm-spinner");
+
+          confirmButton.disabled = true;
+          confirmText.textContent = "Sending...";
+          confirmSpinner.classList.remove("hidden");
+
+          try {
+            const response = await fetch("http://localhost:3000/sendBookingConfirmation", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                customerName: u.name,
+                customerEmail: u.email,
+                customerPhone: u.phone,
+                vehicleModel: u.vehicleModel,
+                manufacturedYear: u.manufacturedYear,
+                registrationNo: u.registrationNo,
+                serviceName: bookingState.selectedService.name,
+                serviceDescription: bookingState.selectedService.description,
+                servicePrice: bookingState.selectedService.price,
+                serviceDuration: bookingState.selectedService.duration,
+                locationName: bookingState.selectedLocation.name,
+                locationAddress: bookingState.selectedLocation.address,
+                appointmentDate: bookingState.selectedDate.toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                }),
+                appointmentTime: bookingState.selectedTime,
+              }),
+            });
+
+            const result = await response.json();
+
+            if (result.status === "success") {
+              bookingState.currentStep = 6;
+              renderStep();
+            } else {
+              throw new Error(result.message || "Failed to send confirmation email");
+            }
+          } catch (error) {
+            console.error("Email sending error:", error);
+            // Show error message but still proceed to confirmation
+            alert("Booking confirmed! However, there was an issue sending the confirmation email. Please contact us directly.");
+            bookingState.currentStep = 6;
+            renderStep();
+          } finally {
+            confirmButton.disabled = false;
+            confirmText.textContent = "Confirm Booking";
+            confirmSpinner.classList.add("hidden");
+          }
+        });
+    }
+
+    function renderStep6() {
+      subHeader.textContent = "Booking Confirmed!";
+      stepContent.innerHTML = `
+        <div class="text-center p-8 bg-green-50 text-green-700 rounded-xl">
+          <svg class="w-16 h-16 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <h3>Thank you, ${bookingState.user.name}!</h3>
+          <p class="mt-2" style="font-size:var(--size-lead)">Your booking for a ${bookingState.selectedService.name
+        } is confirmed.</p>
+          <div class="mt-4 text-left inline-block bg-gray-50 p-4 rounded-lg text-gray-600">
+            <h4 class="font-bold text-gray-800 mb-2" style="font-family:var(--ff-head);font-size:var(--size-h3)">Booking Details:</h4>
+            <p><strong>Location:</strong> ${bookingState.selectedLocation.name
+        }</p>
+            <p><strong>Service:</strong> ${bookingState.selectedService.name
+        }</p>
+            <p><strong>Date:</strong> ${bookingState.selectedDate.toLocaleDateString(
+          "en-US",
+          { year: "numeric", month: "long", day: "numeric" }
+        )}</p>
+            <p><strong>Time:</strong> ${bookingState.selectedTime}</p>
+            <p><strong>Email:</strong> ${bookingState.user.email}</p>
+            <p><strong>Phone:</strong> ${bookingState.user.phone}</p>
+            <p><strong>Vehicle Model:</strong> ${bookingState.user.vehicleModel
+        }</p>
+            <p><strong>Manufactured Year:</strong> ${bookingState.user.manufacturedYear
+        }</p>
+            <p><strong>Registration No:</strong> ${bookingState.user.registrationNo
+        }</p>
+          </div>
+          <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <p class="text-blue-800 text-sm">
+              📧 A confirmation email has been sent to <strong>${bookingState.user.email}</strong> with all the details.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Map Modal controls
+    const mapModal = document.getElementById("map-modal");
+    const mapIframe = document.getElementById("map-iframe");
+    const mapTitle = document.getElementById("map-title");
+    document.getElementById("close-map-btn").addEventListener("click", () => {
+      mapModal.classList.add("hidden");
+      mapIframe.src = "";
+    });
+    function showMapModal(title, embedUrl) {
+      mapTitle.textContent = title;
+      mapIframe.src = embedUrl;
+      mapModal.classList.remove("hidden");
+    }
+
+    // Init
+    document.addEventListener("DOMContentLoaded", () => {
+      bookingState.selectedDate = new Date();
+      renderStep();
+    });
+  </script>
+</body>
+
+</html>

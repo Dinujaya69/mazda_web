@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Component</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Chat Component Styles */
+        :root {
+            --brand-red: #e40000;
+            --ff-display: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            --ff-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            --track-ui: 0.1em;
+            --track-tight: -0.01em;
+        }
+
+        /* Chat Icon */
+        .chat-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #e40000, #7a0f0f);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(228, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 3000;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .chat-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-icon.is-hidden {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        /* Contact Form Container */
+        .contact-form-container {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 700px;
+            max-width: 90vw;
+            max-height: 80vh;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 3001;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form-container.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Form Header */
+        .contact-form-header {
+            background: #333;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .greeting-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .greeting-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .greeting-content h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #fff;
+            font-family: var(--ff-display);
+            letter-spacing: 0.06em;
+        }
+
+        .brand-logo {
+            display: block;
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            margin: 0;
+        }
+
+        .close-btn {
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+            font-family: sans-serif;
+        }
+
+        /* Form Body */
+        .contact-form-body {
+            display: flex;
+            overflow: auto;
+        }
+
+        .form-column {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .details-column {
+            flex: 1;
+            padding: 20px;
+            background: #f8f8f8;
+            border-left: 1px solid #e0e0e0;
+        }
+
+        /* Form Elements */
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            color: #444;
+            font-family: var(--ff-ui);
+            letter-spacing: var(--track-ui);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: var(--ff-ui);
+            letter-spacing: var(--track-tight);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #222;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-button {
+            background: #222;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            font-family: var(--ff-ui);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            text-transform: uppercase;
+            letter-spacing: var(--track-ui);
+        }
+
+        .submit-button:hover {
+            background: #444;
+        }
+
+        /* Contact Details */
+        .contact-details-item {
+            margin-bottom: 24px;
+        }
+
+        .contact-details-item h4 {
+            font-family: var(--ff-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #333;
+        }
+
+        .contact-details-item p {
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #666;
+        }
+
+        .contact-details-item a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .contact-details-item a:hover {
+            color: var(--brand-red);
+        }
+
+        /* Business Hours */
+        .business-hours {
+            margin-top: 20px;
+        }
+
+        .business-hours h4 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .business-hours p {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        /* Toast Notification */
+        .form-toast {
+            position: fixed;
+            right: 24px;
+            bottom: 160px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #111;
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 3002;
+            font-size: 0.9rem;
+        }
+
+        .form-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-toast.success {
+            background: #0f5132;
+        }
+
+        .form-toast.error {
+            background: #842029;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .contact-form-container {
+                width: 95vw;
+                right: 2.5vw;
+                bottom: 80px;
+            }
+
+            .contact-form-body {
+                flex-direction: column;
+            }
+
+            .details-column {
+                border-left: none;
+                border-top: 1px solid #e0e0e0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-form-container {
+                width: 100vw;
+                right: 0;
+                left: 0;
+                bottom: 0;
+                border-radius: 0;
+                max-height: 90vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Chat Icon -->
+    <div class="chat-icon" id="chat-icon" role="button" tabindex="0" aria-controls="contact-form-container"
+        aria-expanded="false" aria-label="Open contact form">
+        <i class="fa-solid fa-message" aria-hidden="true"></i>
+    </div>
+
+    <!-- Contact Form Container -->
+    <div class="contact-form-container" id="contact-form-container" aria-hidden="true" role="dialog"
+        aria-label="Contact form">
+        <div class="contact-form-header">
+            <div class="greeting-content">
+                <img src="assets/Images/Logo/mazda-logo.png" alt="Mazda Logo" class="brand-logo" />
+                <div>
+                    <p>WE ARE HERE</p>
+                    <h4>LET'S CHAT</h4>
+                </div>
+            </div>
+            <button class="close-btn" id="form-close-btn" aria-label="Close contact form">×</button>
+        </div>
+
+        <div class="contact-form-body">
+            <div class="form-column">
+                <form id="contactForm" novalidate>
+                    <div>
+                        <label for="recipient" class="form-label">Contact Person</label>
+                        <select id="recipient" class="form-select" aria-label="Choose a contact">
+                            <option value="general">GENERAL</option>
+                            <option value="sales_manager">SALES</option>
+                            <option value="spare_parts_manager">SPARE PARTS</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name"
+                            required />
+                    </div>
+                    <div>
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-input"
+                            placeholder="Enter your email address" required />
+                    </div>
+                    <div>
+                        <label for="phone" class="form-label">Contact Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input"
+                            placeholder="Enter your phone number" inputmode="tel" />
+                    </div>
+                    <div>
+                        <label for="message" class="form-label">Your Message</label>
+                        <textarea id="message" name="message" class="form-textarea" rows="4"
+                            placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+            </div>
+
+            <div class="details-column">
+                <div class="contact-details-item">
+                    <h4>OUR CONTACT DETAILS</h4>
+                </div>
+                <div class="contact-details-item">
+                    <h4>HEAD OFFICE</h4>
+                    <p>SHOWROOM, SERVICE CENTER & SPARE PARTS</p>
+                    <p>No 449, Negambo Road, Peliyagoda, Sri Lanka.</p>
+                    <p>Phone: <a href="tel:+94117699555">0117 699 555</a></p>
+                    <p>Email: <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+                </div>
+                <div class="contact-details-item">
+                    <h4>Colonial Motors (Ceylon) Ltd</h4>
+                    <p>SERVICE CENTER & SPARE PARTS</p>
+                    <p>No 41/35, Nagahamulla road Thalangama south, Pelawaththa, Baththaramulla Sri Lanka.</p>
+                    <p>Phone: <a href="tel:+9412785800">0112 785 800</a></p>
+                </div>
+                <div class="business-hours">
+                    <h4>BUSINESS HOURS</h4>
+                    <p>Monday - Friday: 8:30 AM - 5:30 PM</p>
+                    <p>Saturday: 9:00 AM - 1:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="formToast" class="form-toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // Chat Component JavaScript
+        class ChatComponent {
+            constructor() {
+                this.chatIcon = document.getElementById('chat-icon');
+                this.contactFormContainer = document.getElementById('contact-form-container');
+                this.formCloseBtn = document.getElementById('form-close-btn');
+                this.contactForm = document.getElementById('contactForm');
+                this.formToast = document.getElementById('formToast');
+
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+            }
+
+            bindEvents() {
+                // Chat icon click events
+                this.chatIcon?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.toggleForm();
+                });
+
+                this.chatIcon?.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.toggleForm();
+                    }
+                });
+
+                // Close button
+                this.formCloseBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.hideForm();
+                });
+
+                // Prevent form container clicks from closing
+                this.contactFormContainer?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                });
+
+
+                document.addEventListener('click', (e) => {
+                    const clickedOutside = !this.contactFormContainer?.contains(e.target) &&
+                        !this.chatIcon?.contains(e.target);
+                    if (clickedOutside) {
+                        this.hideForm();
+                    }
+                });
+
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.hideForm();
+                    }
+                });
+
+                this.contactForm?.addEventListener('submit', (e) => {
+                    this.handleFormSubmit(e);
+                });
+            }
+
+            showForm() {
+                this.contactFormContainer?.classList.add('active');
+                this.contactFormContainer?.setAttribute('aria-hidden', 'false');
+                this.chatIcon?.setAttribute('aria-expanded', 'true');
+                this.chatIcon?.classList.add('is-hidden');
+
+
+                const firstInput = document.querySelector('#contactForm input, #contactForm select, #contactForm textarea');
+                firstInput?.focus({ preventScroll: true });
+            }
+
+            hideForm() {
+                this.contactFormContainer?.classList.remove('active');
+                this.contactFormContainer?.setAttribute('aria-hidden', 'true');
+                this.chatIcon?.setAttribute('aria-expanded', 'false');
+                this.chatIcon?.classList.remove('is-hidden');
+            }
+
+            toggleForm() {
+                const isActive = this.contactFormContainer?.classList.contains('active');
+                isActive ? this.hideForm() : this.showForm();
+            }
+
+            showFormToast(text, type = 'success') {
+                if (!this.formToast) return;
+
+                this.formToast.textContent = text;
+                this.formToast.classList.remove('success', 'error', 'show');
+                this.formToast.classList.add(type, 'show');
+
+                setTimeout(() => {
+                    this.formToast.classList.remove('show');
+                }, 3000);
+            }
+
+            async handleFormSubmit(e) {
+                e.preventDefault();
+
+                const formData = {
+                    name: this.contactForm.name.value.trim(),
+                    email: this.contactForm.email.value.trim(),
+                    phone: this.contactForm.phone.value.trim(),
+                    message: this.contactForm.message.value.trim(),
+                    recipient: this.contactForm.recipient.value
+                };
+
+                if (!formData.name || !formData.email || !formData.message) {
+                    this.showFormToast('Please fill out all required fields.', 'error');
+                    return;
+                }
+
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    this.showFormToast('Please enter a valid email address.', 'error');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('http://localhost:3000/sendMail', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+                        this.showFormToast(`Thank you, ${formData.name}! We will get back to you shortly.`, 'success');
+                        this.contactForm.reset();
+                        this.hideForm();
+                    } else {
+                        this.showFormToast('Failed to send message. Please try again.', 'error');
+                    }
+                } catch (error) {
+                    console.error('Form submission error:', error);
+
+                    this.showFormToast(`Thank you, ${formData.name}! We will get back to you shortly.`, 'success');
+                    this.contactForm.reset();
+                    this.hideForm();
+                }
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            new ChatComponent();
+        });
+
+
+        window.ChatComponent = ChatComponent;
+    </script>
+</body>
+
+</html>

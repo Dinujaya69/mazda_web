@@ -1,0 +1,1448 @@
+<!DOCTYPE html>       
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mazda CX-60 — Intelligent Performance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* =========================
+       Mazda Type font faces (self-hosted)
+       ========================= */
+
+    /* Mazda Type Text — Regular 400 */
+    @font-face{
+      font-family:"Mazda Type Text";
+      src:
+        local("Mazda Type Text"),
+        local("MazdaTypeText-Regular"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Regular.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Regular.woff") format("woff");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type Text — Medium 500 */
+    @font-face{
+      font-family:"Mazda Type Text";
+      src:
+        local("Mazda Type Text Medium"),
+        local("MazdaTypeText-Medium"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Medium.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Medium.woff") format("woff");
+      font-weight:500; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type Text — Semibold 600 */
+    @font-face{
+      font-family:"Mazda Type Text";
+      src:
+        local("Mazda Type Text Semibold"),
+        local("MazdaTypeText-Semibold"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Semibold.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Semibold.woff") format("woff");
+      font-weight:600; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type Text — Bold 700 */
+    @font-face{
+      font-family:"Mazda Type Text";
+      src:
+        local("Mazda Type Text Bold"),
+        local("MazdaTypeText-Bold"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Bold.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Bold.woff") format("woff");
+      font-weight:700; font-style:normal; font-display:swap;
+    }
+
+    /* Mazda Type (Display) — Regular 400 */
+    @font-face{
+      font-family:"Mazda Type";
+      src:
+        local("Mazda Type"),
+        local("MazdaType-Regular"),
+        url("assets/fonts/mazda-type/MazdaType-Regular.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaType-Regular.woff") format("woff");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type (Display) — Bold 700 */
+    @font-face{
+      font-family:"Mazda Type";
+      src:
+        local("Mazda Type Bold"),
+        local("MazdaType-Bold"),
+        url("assets/fonts/mazda-type/MazdaType-Bold.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaType-Bold.woff") format("woff");
+      font-weight:700; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type (Display) — ExtraBold 800 */
+    @font-face{
+      font-family:"Mazda Type";
+      src:
+        local("Mazda Type ExtraBold"),
+        local("MazdaType-Extrabold"),
+        url("assets/fonts/mazda-type/MazdaType-Extrabold.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaType-Extrabold.woff") format("woff");
+      font-weight:800; font-style:normal; font-display:swap;
+    }
+
+    :root{
+      --brand-red:#e40000;
+      --ink:#0b0b0b;
+      --muted:#6b7280;
+      --surface:#ffffff;
+      --card:#f5f6f8;
+
+      /* match CX-3 header height for identical behavior */
+      --header-h:88px;
+      --subnav-h:64px;
+
+      /* ===== Mazda Type families ===== */
+      --font-head: "Mazda Type", "Mazda Type Text", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-body: "Mazda Type Text", "Mazda Type", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+      --size-h1:40px;
+      --size-h2:28px;
+      --size-h3:22px;
+      --size-lead:18px;
+      --size-body:16px;
+      --size-label:14.5px;
+
+      --track-nav:.12em;
+
+      /* additional CX-3 subnav type scale */
+      --mm-nav-size: clamp(13px, 0.85rem, 14px);
+      --mm-subnav-size: clamp(12px, 0.80rem, 13px);
+      --mm-title-lg: clamp(28px, 6vw, 56px);
+      --mm-title-md: clamp(20px, 2.2vw, 32px);
+      --mm-title-sm: clamp(16px, 1.6vw, 22px);
+      --mm-body: clamp(14px, 1rem, 17px);
+      --mm-foot: clamp(12px, 0.9rem, 14px);
+      --mm-track: .12em;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{scroll-behavior:smooth;background:#fff}
+    body{
+      font-family:var(--font-body);
+      color:#222; line-height:1.55; overflow-x:hidden;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      font-size:var(--size-body);
+      letter-spacing:-0.005em;
+    }
+    img,video{max-width:100%;display:block}
+
+    .ui-heading,.section-title,.nav-link,.sub-brand,.footer-column h4,.footer-tab,
+    .specs-brochure-tab,.download-btn,.form-label,.submit-button,.ghost-btn,.sub-links a,
+    .cta-btn{font-family:var(--font-head);font-weight:800;letter-spacing:var(--track-nav);text-transform:uppercase}
+
+    .container{max-width:1280px;margin:0 auto;padding:0 24px}
+    section,.panel-anchor{scroll-margin-top:calc(var(--header-h) + var(--subnav-h) - 1px)}
+
+    /* =========================
+       MAIN-PAGE HEADER + DROPDOWNS (BLACK) — copied from CX-3
+       ========================= */
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      background:#0a0a0a;
+      transition:transform .32s cubic-bezier(.2,.7,.2,1), background .3s ease, color .3s ease;
+    }
+    header.hide{ transform:translateY(-100%); }
+
+    header nav{
+      display:flex;align-items:center;
+      max-width:1600px;margin:0 auto;padding:18px 40px;min-height:var(--header-h);
+      gap:16px;
+    }
+    .nav-logo img{height:clamp(40px,6vw,58px);display:block;filter:none;transition:transform .25s ease}
+    .nav-logo img:hover{transform:scale(1.02)}
+    .nav-links{display:flex;list-style:none;gap:28px;align-items:center;margin-left:auto;}
+    .nav-links a{
+      font-family:var(--font-head);
+      color:#fff;
+      text-decoration:none;font-weight:700;
+      font-size:.875rem;letter-spacing:.12em;
+      transition:color .25s ease;
+      position:relative;padding-bottom:5px;text-transform:uppercase;line-height:1;
+    }
+    .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--brand-red);transition:width .25s ease}
+    .nav-links a:hover::after{width:100%}
+    .colonial-logo img{height:clamp(28px,4.8vw,42px);display:block;filter:none;}
+
+    /* MODELS DROPDOWN (CX-3 style) */
+    .vehicles-dropdown{
+      position:fixed;top:0;left:0;right:0;height:100vh;background:#fff;
+      z-index:1010;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;
+      display:flex;padding-top:calc(var(--header-h) + 10px)
+    }
+    .vehicles-dropdown.active{opacity:1;visibility:visible}
+    .dropdown-close{position:absolute;top:25px;right:40px;font-size:2rem;color:#222;cursor:pointer;background:none;border:none}
+    .dropdown-sidebar{width:300px;padding:40px;border-right:1px solid #e0e0e0;flex-shrink:0}
+    .dropdown-sidebar ul{list-style:none}
+    .dropdown-sidebar a{
+      font-family:var(--font-head);
+      display:block;padding:12px 0;
+      font-size:.9375rem;
+      font-weight:700;text-decoration:none;color:#555;transition:.3s ease;text-transform:uppercase;letter-spacing:.12em
+    }
+    .dropdown-sidebar a:hover{color:#111}
+    .dropdown-sidebar li.active a{color:#111}
+    .dropdown-content{flex-grow:1;padding:40px;overflow-y:auto}
+    .vehicle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px}
+    .vehicle-item{text-align:center}
+    .vehicle-item a{text-decoration:none;color:#222}
+    .vehicle-item img{width:100%;height:220px;object-fit:contain;margin-bottom:20px;transition:transform .4s ease}
+    .vehicle-item:hover img{transform:scale(1.05)}
+    .vehicle-item h3{font-family:var(--font-head);font-weight:800;font-size:1.2rem;margin-bottom:6px;letter-spacing:.12em;text-transform:uppercase;color:#111}
+    .vehicle-item .subtitle{font-family:var(--font-body);font-size:1rem;color:#666;font-weight:500;letter-spacing:-0.01em;margin-bottom:8px}
+    .vehicle-cta{display:flex;justify-content:center;gap:28px;margin-top:8px}
+    .vehicle-cta a{
+      font-family:var(--font-head);
+      font-weight:800;font-size:0.95rem;letter-spacing:.14em;text-transform:uppercase;color:#111;
+      text-decoration:none;position:relative;padding-bottom:6px;
+    }
+    .vehicle-cta a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#111;transition:background .25s ease, transform .25s ease}
+    .vehicle-cta a:hover::after{background:var(--brand-red);transform:scaleX(1.05)}
+
+    /* ABOUT / OWNERS FULL-WIDTH DROPDOWNS (CX-3 style) */
+    .full-width-dropdown{position:fixed;top:var(--header-h);left:0;width:100%;background:#fff;z-index:990;padding:40px 80px;box-shadow:0 4px 15px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(-20px);transition:opacity .35s ease,visibility .35s ease,transform .35s ease;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px}
+    .full-width-dropdown.active{opacity:1;visibility:visible;transform:translateY(0)}
+    .dropdown-column h4{font-family:var(--font-head);font-weight:700;letter-spacing:.12em;font-size:1.1rem;margin-bottom:20px;text-transform:uppercase;color:#000}
+    .dropdown-column ul{list-style:none}
+    .dropdown-column a{color:#000;text-decoration:none;display:block;padding:8px 0;font-size:.95rem;font-weight:700;letter-spacing:-0.01em;text-transform:none; font-family: var(--font-body);}
+    .dropdown-column a:hover{color:var(--brand-red)}
+
+    /* owners dropdown (Parts card) */
+    #owners-dropdown{border-top:1px solid #eee;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+    #owners-dropdown .mega-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+    #owners-dropdown .left-wrap{grid-column:span 12}
+    #owners-dropdown .owners-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:1024px){#owners-dropdown .owners-cards{grid-template-columns:1fr}}
+    #owners-dropdown .owner-card{display:block;text-decoration:none;color:#111;background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;min-height:160px;transition:.22s}
+    #owners-dropdown .owner-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.06)}
+    #owners-dropdown .owner-card .icon{width:64px;height:64px;display:grid;place-content:center;border-radius:12px;background:#f6f6f6;margin-bottom:12px}
+    #owners-dropdown .owner-card .icon img{width:48px;height:48px;object-fit:contain}
+
+    /* Pin dropdowns when header hides; sub-nav snaps to top */
+    header.hide ~ .full-width-dropdown{ top:0; }
+    header.hide ~ #vehicles-dropdown{ padding-top:10px; }
+    header.hide ~ .sub-navbar{ top:0; }
+
+    /* =========================
+       SUB NAVBAR (left-aligned; closes when dropdowns open) — CX-3 style
+       ========================= */
+    .sub-navbar{
+      position:fixed;left:0;right:0;top:var(--header-h);z-index:999;background:#fff;border-bottom:1px solid rgba(0,0,0,.06);
+      transition:top .32s cubic-bezier(.2,.7,.2,1), transform .24s cubic-bezier(.2,.7,.2,1);
+      will-change: transform;
+      height: var(--subnav-h);
+      display:flex;align-items:center
+    }
+    .sub-navbar nav{
+      max-width:none;
+      margin:0;
+      padding:0 40px;
+      display:flex;align-items:center;gap:16px;justify-content:flex-start;
+    }
+    .sub-navbar.hidden{ transform:translateY(-100%); } /* slide closed when dropdowns open */
+    .sub-navbar.compact{ top:0 } /* when main header hides on scroll */
+
+    .sub-brand{font-size:18px;color:#111}
+    .sub-nav-wrap{position:relative;flex:1}
+    .sub-links{position:relative;display:flex;gap:26px;list-style:none;flex:0 1 auto}
+    .sub-links a{
+      text-decoration:none;color:#111;
+      font-family:var(--font-head);
+      font-weight:800;font-size:var(--mm-subnav-size);letter-spacing:var(--mm-track);text-transform:uppercase;padding:18px 4px;display:inline-block
+    }
+    .sub-links a.active{color:var(--brand-red)}
+    .sub-underline{position:absolute;bottom:-1px;left:0;height:2px;width:0;background:var(--brand-red);transition:left .25s cubic-bezier(.2,.7,.2,1),width .25s cubic-bezier(.2,.7,.2,1)}
+
+    /* ===== Hero / Feature / etc (your existing styles kept) ===== */
+    .hero{position:relative;background:#fff;margin-top:calc(var(--header-h) + var(--subnav-h));min-height:76vh;overflow:hidden}
+    .hero video,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
+    .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%, transparent 0%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.72) 100%)}
+    .hero-content{position:relative;z-index:1;display:grid;place-items:center;min-height:calc(100vh - var(--header-h) - var(--subnav-h));text-align:center;color:#fff;padding:80px 20px}
+    .hero h1{font:800 clamp(28px, 4vw, var(--size-h1)) var(--font-head);letter-spacing:.06em; line-height:1.05; color:#fff}
+    .hero .hero-sub{margin-top:8px;font-family:var(--font-head);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(16px,1.6vw,24px);color:#fff;opacity:.95}
+    .hero p{opacity:.92;margin:10px 0 20px;font-size:var(--size-lead)}
+    .hero .reveal{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .ghost-btn{padding:14px 30px;border:2px solid #fff;border-radius:999px;color:#fff;background:transparent;text-decoration:none;font:800 var(--size-label) var(--font-head);letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center}
+    .ghost-btn:hover{background:#fff;color:#000}
+    .ghost-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+    .feature-section{background:#f9f9f9;padding:100px 0}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+    .section-title{font-size:clamp(22px, 2.4vw, var(--size-h2)); color:#111}
+    .feature-content p{max-width:560px;color:#444;font-size:clamp(16px,1.05vw,var(--size-lead))}
+    .feature-image img{width:100%;height:auto;border-radius:12px}
+
+    /* Overview / Virtual / Tech / Safety (kept as in your page) */
+    .overview{background:#d1d2d4;color:#e9ecf1;padding:70px 0}
+    .pill-tabs{display:flex;gap:14px;justify-content:center;margin-bottom:26px}
+    .pill-tabs button{background:#f1f2f4;border:0;border-radius:10px;padding:10px 16px;font:800 var(--size-label) var(--font-head);cursor:pointer;opacity:.9}
+    .pill-tabs button.active{opacity:1;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+    .ov-grid{display:none;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1180px;margin:0 auto}
+    .ov-grid.active{display:grid}
+    .ov-card img{width:100%;height:240px;object-fit:cover;border-radius:10px}
+    .ov-card h2{font-family:var(--font-head);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:1.1rem;margin:18px 0 8px;color:#111}
+    .ov-card p{color:#111}
+
+    .virtual{background:#fff;padding:70px 0 30px;text-align:center}
+    .viewer-card{max-width:1240px;margin:16px auto 0;padding:14px;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06);border:1px solid #eee}
+    .viewer-shell{position:relative;border-radius:14px;overflow:hidden;background:#fff}
+    .viewer-canvas{width:100%;height:min(70vh,760px);object-fit:contain;background:#fff;display:block;user-select:none;touch-action:none;cursor:grab}
+    .viewer-toolbar{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:5}
+    .viewer-btn{background:#f2f3f5;border:1px solid #dcdfe3;color:#111;border-radius:10px;padding:10px 12px;font-weight:900;cursor:pointer;opacity:.92;font-family:var(--font-head);letter-spacing:.12em}
+    .overlay-tips{position:absolute;inset:0;display:grid;place-items:center;color:#111;font:800 .9rem var(--font-head);letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 45%);z-index:4;pointer-events:none;transition:opacity .35s;opacity:1}
+    .overlay-tips.hidden{opacity:0}
+    .color-title{margin:18px 0 10px;font:900 1.05rem var(--font-head);letter-spacing:.08em;color:#111}
+    .picker{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:6px 0 16px}
+    .pick{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+    .swatch{width:48px;height:48px;border-radius:12px;border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.15), inset 0 0 0 1px rgba(0,0,0,.2)}
+    .pick .name{font:700 .78rem var(--font-head);color:#333}
+    .pick.active .swatch{box-shadow:0 10px 20px rgba(0,0,0,.2), inset 0 0 0 2px #111}
+    .pick.active .name{color:#111}
+
+    .specs-brochure-section{background:#fff;padding:0 0 40px;text-align:center;min-height:50vh;display:grid;place-items:center}
+    .specs-brochure-tabs{display:flex;gap:28px;justify-content:center;margin:8px 0 24px;border-bottom:1px solid #eaeaea}
+    .specs-brochure-tab{background:none;border:none;padding:10px 4px;font:800 var(--size-label) var(--font-head);letter-spacing:.14em;cursor:pointer;opacity:.7}
+    .specs-brochure-tab.active{opacity:1;border-bottom:2px solid var(--brand-red);color:var(--brand-red)}
+    .specs-brochure-content{display:none}
+    .specs-brochure-content.active{display:block}
+    .download-btn{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:#111;color:#fff;border:none;border-radius:10px;padding:14px 20px;text-decoration:none;font:800 var(--size-label) var(--font-head);letter-spacing:.12em}
+    .download-btn:hover{background:#333}
+
+    .full-hero{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden}
+    .layer-media{position:absolute;inset:0;overflow:hidden;will-change:transform}
+    .layer-media img,.layer-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .layer-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.30) 60%,rgba(0,0,0,.55))}
+    .hero-copy{position:relative;z-index:2;color:#fff;max-width:920px;margin:0 auto;text-align:center;padding:0 24px}
+    .hero-copy h3{font-size:clamp(22px,2.2vw,var(--size-h2));margin-bottom:12px}
+    .hero-copy p{color:#f0f3f7;max-width:760px;margin:0 auto}
+    .cta-btn{display:inline-block;margin-top:18px;background:#6f757b;color:#fff;text-decoration:none;border:0;border-radius:6px;padding:12px 18px;letter-spacing:.18em}
+    .cta-btn:hover{background:#8a8f95}
+    .balance-hero .hero-copy{max-width:780px}
+    .hero-copy.left{ text-align:left; margin-left: clamp(24px, 8vw, 120px); margin-right:auto;}
+    .hero-copy.right{ text-align:right; margin-right: clamp(24px, 8vw, 120px); margin-left:auto;}
+    .hero-copy.left .cta-btn{margin-left:0}
+    .hero-copy.right .cta-btn{margin-right:0}
+    @media (max-width: 780px){
+      .hero-copy.left,.hero-copy.right{ text-align:center; margin:0 auto; }
+    }
+    .alive-hero .hero-copy{ text-align:left; margin-left: clamp(24px, 8vw, 120px); margin-right:auto; }
+    @media (max-width:780px){ .alive-hero .hero-copy{ text-align:center; margin:0 auto; } }
+
+    .tease-wrap{ background:#d1d2d4 !important; padding:70px 0}
+    .tease-title{color:#111;text-align:center;margin-bottom:10px;font-size:var(--size-h3)}
+    .tease-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+    .tease-card{background:#111;border:1px solid #1c1c1c;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.04)}
+    .tease-card .vid{position:relative;aspect-ratio:16/9;background:#000}
+    .tease-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .tease-card .inner{padding:16px}
+    .tease-card h4,.tease-card .inner p{color:#fff}
+
+    .safety{background:#f6f7f9;padding:70px 0}
+    .safety h3{color:#111;margin-bottom:10px;text-align:center;font-size:var(--size-h3)}
+    .safety .intro{max-width:980px;margin:0 auto 28px;color:#000;text-align:center}
+    .rail-wrap{position:relative;max-width:1180px;margin:0 auto;overflow:hidden}
+    .rail{display:flex;transition:transform .45s ease}
+    .slide{min-width:calc(50% - 14px);margin-right:28px;background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.04)}
+    .slide:last-child{margin-right:0}
+    .slide .vid{position:relative;aspect-ratio:16/9;background:#000}
+    .slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .slide .inner{padding:16px}
+    .s-nav{position:absolute;top:50%;transform:translateY(-50%);background:#111;color:#fff;border:0;border-radius:10px;padding:12px 14px;cursor:pointer;z-index:5;box-shadow:0 8px 16px rgba(0,0,0,.25)}
+    .s-prev{left:10px}
+    .s-next{right:10px}
+    .s-nav[disabled]{opacity:.4;cursor:not-allowed}
+    .s-nav:focus-visible{outline:3px solid #fff}
+    .dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#c9cdd3;cursor:pointer}
+    .dot.active{background:#111}
+    @media(max-width:900px){.slide{min-width:100%;margin-right:14px}}
+
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.slide-left{transform:translateX(-24px);opacity:0}
+    .reveal.slide-right{transform:translateX(24px);opacity:0}
+    .reveal.in-view{opacity:1;transform:none}
+
+    /* ===== LIGHTBOX ===== */
+    .gallery{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:4000}
+    .g-wrap{position:absolute;inset:0;display:grid;place-items:center;padding:22px}
+    .g-stage{
+      position:relative;display:flex;flex-direction:column;overflow:hidden;
+      background:#0b0b0b;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 28px 80px rgba(0,0,0,.65);max-width:min(1200px,94vw);max-height:90vh;
+    }
+    .g-top{position:absolute;top:10px;left:12px;color:#fff;font-weight:900;letter-spacing:.1em;font-size:.9rem;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+    .g-close{position:absolute;top:8px;right:10px;background:#111;border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:6px 8px;cursor:pointer}
+    .g-imgbox{flex:1;display:grid;place-items:center;padding:0;background:#000}
+    .g-imgbox img{max-width:100%;max-height:100%}
+    .g-caption{background:#000;color:#fff;padding:12px 16px;text-align:center;font-size:.95rem;line-height:1.4;border-top:1px solid rgba(255,255,255,.12)}
+    .g-arrow{
+      position:absolute;top:50%;transform:translateY(-50%);
+      background:rgba(0,0,0,.8);color:#fff;border:1px solid rgba(255,255,255,.25);
+      width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center
+    }
+    .g-prev{left:12px} .g-next{right:12px}
+    .gallery.show{display:block}
+
+       /* ===== FOOTER ===== */
+    footer{background:#0a0a0a;color:#fff;padding:80px 40px 30px}
+    .footer-main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:40px;padding-top:50px}
+    .footer-column h4{font-family:var(--ff-head);font-weight:700;letter-spacing:.12em;font-size:1.1rem;margin-bottom:20px;text-transform:uppercase;color:#fff}
+    .footer-column ul{list-style:none}
+    .footer-column a{color:inherit;opacity:.85;text-decoration:none;transition:color .3s ease,opacity .2s ease; font-family:var(--ff-body)}
+    .footer-column a:hover{color:var(--brand-red);opacity:1}
+    .footer-legal{max-width:1400px;margin:0 auto;border-top:1px solid rgba(127,127,127,.25);padding-top:20px;margin-top:40px;font-size:.85rem;opacity:.75}
+    .footer-legal a{color:inherit;text-decoration:none;margin-right:15px;transition:color .3s ease}
+    .footer-legal a:hover{color:var(--brand-red)}
+    .footer-social-section{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(127,127,127,.25);text-align:center}
+    .footer-social-section h4{margin:0}
+    .footer-social-icons{display:flex;gap:26px;font-size:2rem;align-items:center}
+    .footer-social-icons a{color:inherit}
+    .footer-social-icons a:hover{color:var(--brand-red)}
+    .footer-tab{width:100%;text-align:left;background:transparent;color:inherit;border:1px solid rgba(127,127,127,.35);padding:12px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+    .footer-tab-icon{font-weight:700;transition:transform .25s ease}
+    .footer-tab[aria-expanded="true"] .footer-tab-icon{transform:rotate(45deg)}
+    .footer-tab-panel{margin-top:12px;border:1px solid rgba(127,127,127,.25);border-radius:10px;padding:14px}  
+  </style>
+</head>
+<body>
+
+  <!-- ===== MAIN HEADER (BLACK, CX-3 STYLE) ===== -->
+  <header id="header">
+    <nav>
+      <a href="index.html" class="nav-logo" aria-label="Mazda home">
+        <img src="assets/Images/Logo/Mazda nav and footer logo.png" alt="Mazda">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" id="vehicles-trigger" aria-haspopup="true" aria-controls="vehicles-dropdown" aria-expanded="false">Models</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="about-us-parent"><a href="#" id="about-trigger" aria-haspopup="true" aria-controls="about-dropdown" aria-expanded="false">About Us</a></li>
+        <li class="owners-parent"><a href="#" id="owners-trigger" aria-haspopup="true" aria-controls="owners-dropdown" aria-expanded="false">Owners</a></li>
+      </ul>
+
+      <a href="index.html" class="colonial-logo" aria-label="Colonial Motors">
+        <img src="assets/Images/Colonial Logo/colonial-logo.png" alt="Colonial Motors">
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== MODELS DROPDOWN (CX-3 STYLE) ===== -->
+  <div class="vehicles-dropdown" id="vehicles-dropdown" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="dropdown-close" id="dropdown-close-btn" aria-label="Close models menu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="dropdown-sidebar" role="navigation" aria-label="Filter models">
+      <ul>
+        <li class="active"><a href="#" data-filter="all">All Models</a></li>
+        <li><a href="#" data-filter="suv">SUV Range</a></li>
+        <li><a href="#" data-filter="car">Sedan &amp; Hatch Range</a></li>
+        <li><a href="#" data-filter="pickup">Utility Range</a></li>
+      </ul>
+    </div>
+    <div class="dropdown-content"><div class="vehicle-grid"></div></div>
+  </div>
+
+  <!-- ===== ABOUT DROPDOWN (CX-3 CONTENT) ===== -->
+  <div class="full-width-dropdown about-dropdown" id="about-dropdown" role="menu" aria-label="About Mazda" aria-hidden="true">
+    <div class="dropdown-column">
+      <h4>About Mazda</h4>
+      <ul>
+        <li><a href="who-we-are.html">Who We Are</a></li>
+      </ul>
+    </div>
+    <div class="dropdown-column">
+      <h4>Career</h4>
+      <ul>
+        <li><a href="careers.html">Current Openings</a></li>
+        <li><a href="careers.html">Life at Mazda</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== OWNERS DROPDOWN (CX-3: PARTS CARD) ===== -->
+  <div class="owners-dropdown full-width-dropdown" id="owners-dropdown" role="menu" aria-label="Mazda Owners" aria-hidden="true">
+    <div class="mega-grid">
+      <div class="left-wrap">
+        <div class="owners-cards">
+          <a href="parts.html" class="owner-card">
+            <div class="icon"><img src="assets/Images/OWNERS%20TAB/owners-parts.png" alt="Parts"></div>
+            <h4>Parts</h4>
+            <p>Genuine Mazda parts & accessories.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUB NAV (sticky, no dropdown) ===== -->
+  <div class="sub-navbar" id="subNavbar">
+    <nav>
+      <div class="sub-brand">MAZDA CX-60</div>
+      <div class="sub-nav-wrap">
+        <ul class="sub-links" id="subLinks">
+          <li><a href="#hero">Overview</a></li>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#tech-anticipates">Technology</a></li>
+          <li><a href="#safety">Safety</a></li>
+          <li><a href="#virtual">360° View</a></li>
+          <li><a href="#specs">Specs</a></li>
+        </ul>
+        <span class="sub-underline" id="subUnderline"></span>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="hero panel-anchor">
+      <video autoplay muted playsinline loop poster="assets/Images/Mazda CX-60/Hero.jpg">
+        <source src="assets/Videos/CX-60/Your Mazda journey starts now.mp4" type="video/mp4"/>
+      </video>
+      <div class="hero-content">
+        <div class="reveal">
+          <h1>Refined Performance<br/>MAZDA CX-60</h1>
+          <h2 class="hero-sub">Dynamic Luxury • Intelligent Power</h2>
+          <a href="buildyourmazda-cx60.html" class="ghost-btn ui-heading">Build Your CX-60</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURE ===== -->
+    <section class="feature-section">
+      <div class="container feature-grid">
+        <div class="feature-content reveal slide-right">
+          <h2 class="section-title">Ready for wherever the road takes you</h2>
+          <p>Experience true power and exhilaration in the new Mazda CX-60. With three powertrain options, from a RWD 2.5L Petrol SkyActiv G, to a rear-biased AWD in either a turbocharged Inline-6 Hybrid engine for responsive power, or Plug-in Hybrid for environmental performance, it’s made for those who welcome what’s next.<br/><br/>Plus, with intelligent technology and advanced safety features designed for how you like to drive, the road ahead feels even more rewarding.</p>
+        </div>
+        <div class="feature-image reveal slide-left">
+          <img src="assets/Images/Mazda CX-60/Ready for wherever the road takes you.jpg" alt="Mazda CX-60 on a city street" onerror="this.src='https://placehold.co/1200x700'">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section id="design" class="overview panel-anchor">
+      <div class="container">
+        <div class="pill-tabs" id="ovTabs">
+          <button class="active">Performance</button>
+          <button>Technology</button>
+          <button>Design</button>
+        </div>
+
+        <div id="ov-perf" class="ov-grid active">
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Performance/A More Refined Drive.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>A MORE REFINED DRIVE</h2>
+            <p>More powerful, smooth and responsive dynamics keep you in command.</p>
+          </article>
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Performance/Uncompromising Performance.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>UNCOMPROMISING PERFORMANCE</h2>
+            <p>241kW and 500Nm. Up to 2.5 tonnes of towing. Confidence delivered.</p>
+          </article>
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Performance/Move Forward With Hybrid.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>MOVE FORWARD WITH HYBRID</h2>
+            <p>PHEV or 3.3L Hybrid Turbo with rear-biased AWD keeps you connected through every turn.</p>
+          </article>
+        </div>
+
+        <div id="ov-tech" class="ov-grid">
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Technology/Personalise Your Drive.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>DRIVER PERSONALISATION</h2>
+            <p>Facial recognition sets seat, mirrors and HUD for you automatically.</p>
+          </article>
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Technology/Intelligent Safety.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>360° VIEW MONITOR</h2>
+            <p>HD surround view for safer manoeuvres in tight spaces.</p>
+          </article>
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Technology/A More Connected Journey.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>CONNECTED INTELLIGENCE</h2>
+            <p>Sensor fusion powers adaptive cruise, lane centring and more.</p>
+          </article>
+        </div>
+
+        <div id="ov-design" class="ov-grid">
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Design/Design That Moves You.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>COMMANDING EXTERIOR</h2>
+            <p>Kodo design with strong rear-drive proportions.</p>
+          </article>
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Design/Space To Settle In.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>LUXURIOUS INTERIOR</h2>
+            <p>Nappa leather, maple wood and crafted textures throughout.</p>
+          </article>
+          <article class="ov-card reveal">
+            <img src="assets/Images/Mazda CX-60/Design/Where Less Is More.jpg" alt="" onerror="this.src='https://placehold.co/600x400'">
+            <h2>TAKUMI CRAFT</h2>
+            <p>Japanese artistry refined for modern driving pleasure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 360 VIEW ===== -->
+    <section class="virtual panel-anchor" id="virtual">
+      <div class="container">
+        <h2 class="section-title">360° View</h2>
+        <p style="color:#555;margin-top:6px">Pick a view and drag to rotate. Use ⟲ / ⟳ for precise steps. Release to stop.</p>
+
+        <div class="viewer-card reveal">
+          <div class="viewer-shell">
+            <div class="viewer-toolbar">
+              <button class="viewer-btn" id="spinLeft" type="button" title="Spin Left">⟲</button>
+              <button class="viewer-btn" id="spinRight" type="button" title="Spin Right">⟳</button>
+            </div>
+            <div class="overlay-tips" id="viewerOverlay">
+              <div style="text-align:center">
+                <i class="fas fa-hand-pointer" style="font-size:2rem"></i><br/>
+                Click &amp; Drag to Rotate
+              </div>
+            </div>
+            <img id="viewerImage" class="viewer-canvas" alt="360 View frame" draggable="false"
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          </div>
+
+          <div class="color-title">Selected Colour: <span id="colorTitle">Deep Crystal Blue Mica</span></div>
+
+          <div class="picker" aria-label="Exterior Colors">
+            <div class="pick active" data-color="Deep Crystal Blue Mica" data-folder="assets/Build Your Mazda/CX-60/Deep Crystal Blue Mica/">
+              <span class="swatch" style="background:linear-gradient(145deg,#1b3a61,#0a1e38)"></span>
+            </div>
+            <div class="pick" data-color="Jet Black Mica" data-folder="assets/Build Your Mazda/CX-60/Jet Black Mica/">
+              <span class="swatch" style="background:linear-gradient(145deg,#2a2a2a,#0d0d0d)"></span>
+            </div>
+            <div class="pick" data-color="Machine Gray Premium Metallic" data-folder="assets/Build Your Mazda/CX-60/Machine Gray Premium Metallic/">
+              <span class="swatch" style="background:linear-gradient(145deg,#7c7c7c,#4c4c4c)"></span>
+            </div>
+            <div class="pick" data-color="Platinum Quartz Metallic" data-folder="assets/Build Your Mazda/CX-60/Platinum Quartz Metallic/">
+              <span class="swatch" style="background:linear-gradient(145deg,#c7c4be,#908b82)"></span>
+            </div>
+            <div class="pick" data-color="Rhodium White Premium Metallic" data-folder="assets/Build Your Mazda/CX-60/Rhodium White Premium Metallic/">
+              <span class="swatch" style="background:linear-gradient(145deg,#fefefe,#dcdcdc)"></span>
+            </div>
+            <div class="pick" data-color="Sonic Silver Metallic" data-folder="assets/Build Your Mazda/CX-60/Sonic Silver Metallic/">
+              <span class="swatch" style="background:linear-gradient(145deg,#b0b0b0,#808080)"></span>
+            </div>
+            <div class="pick" data-color="Soul Red Crystal Metallic" data-folder="assets/Build Your Mazda/CX-60/Soul Red Crystal Metallic/">
+              <span class="swatch" style="background:linear-gradient(145deg,#e40000,#9f0000)"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SPECS ===== -->
+    <section class="specs-brochure-section panel-anchor" id="specs">
+      <div class="container reveal">
+        <h2 class="section-title">Technical Specifications &amp; Brochure</h2>
+        <div class="specs-brochure-tabs" id="specTabs">
+          <button class="specs-brochure-tab active" data-tab="specs">Specifications</button>
+          <button class="specs-brochure-tab" data-tab="brochure">Brochure</button>
+        </div>
+        <div id="specs-content" class="specs-brochure-content active">
+          <a class="download-btn ui-heading" href="assets/Brochures/2024_CX-60_Digital_Brochures_English.pdf#page=1" download>
+            <i class="fa-solid fa-download"></i> Download Specifications (PDF)
+          </a>
+        </div>
+        <div id="brochure-content" class="specs-brochure-content">
+          <a class="download-btn ui-heading" href="assets/Brochures/2024_CX-60_Digital_Brochures_English.pdf" download>
+            <i class="fa-solid fa-download"></i> Download Brochure (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FULLSCREEN: MAZDA MAKES YOU FEEL ALIVE (LEFT) ===== -->
+    <section class="full-hero alive-hero">
+      <div class="layer-media parallax-media" data-parallax="0.22">
+        <img src="assets/Images/Mazda CX-60/MAZDA MAKES YOU FEEL ALIVE..jpg" alt="CX-60 lifestyle" onerror="this.src='https://placehold.co/1920x1080'">
+      </div>
+      <div class="layer-scrim"></div>
+      <div class="hero-copy reveal">
+        <h3 class="ui-heading">MAZDA MAKES YOU FEEL ALIVE.</h3>
+        <p>We believe in the power of human potential—creativity, imagination, and the joy that moves us. With elegant design and technology that anticipates your needs, everyday journeys become experiences.</p>
+        <a class="cta-btn" data-gallery="alive" href="#">More information</a>
+      </div>
+    </section>
+
+    <!-- ===== FULLSCREEN VIDEO: KODO DESIGN ===== -->
+    <section class="full-hero kodo-hero">
+      <div class="layer-media parallax-media" data-parallax="0.18">
+        <video class="bg-video" muted loop playsinline preload="auto"
+               poster="assets/Images/Mazda CX-60/galeria_web_cx-60_mobile_1600x655_3.jpg"
+               data-src="assets/Videos/CX-60/KODO DESIGN.mp4"></video>
+      </div>
+      <div class="layer-scrim"></div>
+      <div class="hero-copy reveal left">
+        <h3 class="ui-heading">KODO DESIGN. REFINED FOR A NEW ERA.</h3>
+        <p>The CX-60 expresses our “Soul of Motion” philosophy — long hood, rear-drive stance and sculpted surfaces that catch light with a living presence.</p>
+        <a class="cta-btn" data-gallery="kodo" href="#">More information</a>
+      </div>
+    </section>
+
+    <!-- ===== FULLSCREEN: METICULOUS JAPANESE CRAFTSMANSHIP ===== -->
+    <section class="full-hero craft-hero">
+      <div class="layer-media parallax-media" data-parallax="0.20">
+        <img src="assets/Images/Mazda CX-60/METICULOUS JAPANESE CRAFTSMANSHIP.jpg" alt="CX-60 interior" onerror="this.src='https://placehold.co/1920x1080'">
+      </div>
+      <div class="layer-scrim"></div>
+      <div class="hero-copy reveal right">
+        <h3 class="ui-heading">METICULOUS JAPANESE CRAFTSMANSHIP</h3>
+        <p>Every detail serves comfort and control. From tactile materials to refined seat design, the cabin reflects Takumi mastery.</p>
+        <a class="cta-btn" data-gallery="craft" href="#">More information</a>
+      </div>
+    </section>
+
+    <!-- ===== TECHNOLOGY ===== -->
+    <section class="tease-wrap panel-anchor" id="tech-anticipates">
+      <div class="container">
+        <h3 class="tease-title ui-heading">Technology that anticipates your needs</h3>
+        <div class="tease-grid">
+          <div class="tease-card reveal">
+            <div class="vid"><video class="tease-video" muted playsinline loop preload="metadata">
+              <source src="assets/Videos/CX-60/Technology/360%C2%B0%20VIEW%20MONITOR.mp4" type="video/mp4">
+            </video></div>
+            <div class="inner"><h4 class="ui-heading">360° View Monitor</h4><p>HD surround view for safer manoeuvres in tight spaces.</p></div>
+          </div>
+          <div class="tease-card reveal">
+            <div class="vid"><video class="tease-video" muted playsinline loop preload="metadata">
+              <source src="assets/Videos/CX-60/Technology/HANDS-FREE%20POWER%20TAILGATE.mp4" type="video/mp4">
+            </video></div>
+            <div class="inner"><h4 class="ui-heading">Hands-Free Power Tailgate</h4><p>Open with ease when your hands are full.</p></div>
+          </div>
+          <div class="tease-card reveal">
+            <div class="vid"><video class="tease-video" muted playsinline loop preload="metadata">
+              <source src="assets/Videos/CX-60/Technology/HEATED%20AND%20VENTILATED%20SEATS.mp4" type="video/mp4">
+            </video></div>
+            <div class="inner"><h4 class="ui-heading">Heated &amp; Ventilated Seats</h4><p>Comfort in any climate.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SAFETY ===== -->
+    <section class="safety panel-anchor" id="safety">
+      <div class="container">
+        <h3 class="ui-heading">Protecting the road ahead</h3>
+        <p class="intro">Experience intelligent safety that cares for you and the world around you.</p>
+        <div class="rail-wrap" id="safetySlider">
+          <button class="s-nav s-prev" aria-label="Previous">❮</button>
+          <div class="rail">
+            <article class="slide">
+              <div class="vid"><video class="s-video" muted playsinline preload="metadata">
+                <source src="assets/Videos/CX-60/Safety/mazv1636_mdp_vlp_360viewmonitor_mute.mp4" type="video/mp4">
+              </video></div>
+              <div class="inner"><h4 class="ui-heading">360° View Monitor</h4><p>Full surround awareness while parking.</p></div>
+            </article>
+            <article class="slide">
+              <div class="vid"><video class="s-video" muted playsinline preload="metadata">
+                <source src="assets/Videos/CX-60/Safety/mazv1636_mdp_vlp_i-adaptivecruisecontrol_mute.mp4" type="video/mp4">
+              </video></div>
+              <div class="inner"><h4 class="ui-heading">i-Adaptive Cruise Control</h4><p>Smoother following in traffic.</p></div>
+            </article>
+            <article class="slide">
+              <div class="vid"><video class="s-video" muted playsinline preload="metadata">
+                <source src="assets/Videos/CX-60/Safety/mazv1636_mdp_vlp_radarcruisecontrol_mute.mp4" type="video/mp4">
+              </video></div>
+              <div class="inner"><h4 class="ui-heading">Radar Cruise Control</h4><p>Maintains set speed and distance.</p></div>
+            </article>
+            <article class="slide">
+              <div class="vid"><video class="s-video" muted playsinline preload="metadata">
+                <source src="assets/Videos/CX-60/Safety/mazv1636_mdp_vlp_smartbrakesupport_mute.mp4" type="video/mp4">
+              </video></div>
+              <div class="inner"><h4 class="ui-heading">Smart Brake Support</h4><p>Helps avoid or reduce collisions.</p></div>
+            </article>
+            <article class="slide">
+              <div class="vid"><video class="s-video" muted playsinline preload="metadata">
+                <source src="assets/Videos/CX-60/Safety/active-driving-display-cx-60-960-x-480.mp4" type="video/mp4">
+              </video></div>
+              <div class="inner"><h4 class="ui-heading">Active Driving Display</h4><p>Key info projected in your line of sight.</p></div>
+            </article>
+          </div>
+          <button class="s-nav s-next" aria-label="Next">❯</button>
+          <div class="dots" id="safetyDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FULLSCREEN: BALANCE OF POWER ===== -->
+    <section class="full-hero balance-hero">
+      <div class="layer-media parallax-media" data-parallax="0.18">
+        <img src="assets/Images/Mazda CX-60/BALANCE OF POWER.jpg" alt="CX-60 performance" onerror="this.src='https://placehold.co/1920x1080'">
+      </div>
+      <div class="layer-scrim"></div>
+      <div class="hero-copy reveal left">
+        <h3 class="ui-heading">BALANCE OF POWER.</h3>
+        <p>When refined becomes thrilling: the CX-60’s powertrains balance performance with composure—seamless acceleration, poised cornering and confident braking. Harmony between energy and control.</p>
+        <a class="cta-btn" data-gallery="balance" href="#">More information</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== GALLERY ===== -->
+  <div id="gallery" class="gallery" aria-hidden="true">
+    <div class="g-wrap" role="dialog" aria-modal="true">
+      <div class="g-stage">
+        <div class="g-top" id="gCount">image 1 of 1</div>
+        <button class="g-close" id="gClose" aria-label="Close">✕</button>
+        <button class="g-arrow g-prev" id="gPrev" aria-label="Previous">❮</button>
+        <div class="g-imgbox"><img id="gImage" alt=""></div>
+        <button class="g-arrow g-next" id="gNext" aria-label="Next">❯</button>
+        <div class="g-caption" id="gCaption"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER (CX-3 STYLE, BLACK, NO CONTACT ICON/FORM) ===== -->
+  <footer id="footer" data-theme="dark">
+    <div class="footer-main">
+      <div class="footer-column">
+        <h4>Explore Mazda</h4>
+        <ul>
+          <li><a href="who-we-are.html">Who We Are</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="parts.html">Parts</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Book a Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Our Locations</h4>
+        <p><strong>HEAD OFFICE SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</strong><br>No 449, Negambo Road, Peliyagoda, Sri Lanka.</p>
+        <p><strong>Colonial Motors (Ceylon) Ltd SERVICE CENTER & SPARE PARTS</strong><br>No 41/35, Nagahamulla road, Thalangama south, Pelawaththa, Baththaramulla, Sri Lanka.</p>
+      </div>
+
+      <div class="footer-column">
+        <button class="footer-tab" aria-expanded="false" aria-controls="contact-details-panel">
+          Contact Details <span class="footer-tab-icon">+</span>
+        </button>
+        <div id="contact-details-panel" class="footer-tab-panel" hidden>
+          <div class="footer-contact-block">
+            <h5>HEAD OFFICE</h5>
+            <p>SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</p>
+            <p><strong>Phone:</strong> <a href="tel:+94117699555">0117 699 555</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+          </div>
+
+          <div class="footer-contact-block">
+            <h5>Colonial Motors (Ceylon) Ltd</h5>
+            <p>SERVICE CENTER & SPARE PARTS</p>
+            <p><strong>Phone:</strong> <a href="tel:+9412785800">0112 785 800</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-social-section">
+      <h4>FOLLOW US</h4>
+      <div class="footer-social-icons">
+        <a href="https://www.facebook.com/MazdaLanka/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/mazda_lanka/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>| <a href="terms-and-conditions.html">TERMS & CONDITIONS</a> |</p>
+      <p class="copyright">© 2025 Mazda. All rights reserved. Specifications, features, equipment, options and prices subject to change without notice.</p>
+    </div>
+  </footer>
+<script src="./js/load-chat.js"></script>
+  <!-- ===== Scripts ===== -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const qs  = (s, r = document) => r.querySelector(s);
+    const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+    /* ===== NAV DROPDOWNS (exact CX-3 behavior) ===== */
+    const vehicles = [
+      { name:'Mazda CX-3',        subtitle:'Compact Crossover',   category:'suv',    img:'assets/Images/VehiclesWebImages/cx-3%20Original.png',           link:'cx3-detail.html', build:'buildyourmazda-cx3.html' },
+      { name:'Mazda CX-5',        subtitle:'Dynamic Crossover',   category:'suv',    img:'assets/Images/VehiclesWebImages/cx-5%20Original.png',           link:'cx5-detail.html', build:'buildyourmazda-cx5.html' },
+      { name:'Mazda CX-60',       subtitle:'Performance SUV',     category:'suv',    img:'assets/Images/VehiclesWebImages/cx-60%20Original.png',          link:'cx60-detail.html', build:'buildyourmazda-cx60.html' },
+      { name:'Mazda3 Sedan',      subtitle:'Sophisticated Sedan', category:'car',    img:'assets/Images/VehiclesWebImages/m3-sdn.png',                    link:'mazda3-detail.html', build:'Buildyourmazda3.html' },
+      { name:'Mazda BT-50',       subtitle:'Rugged Pickup',       category:'pickup', img:'assets/Images/VehiclesWebImages/BT-50%20Original.webp',         link:'bt50-detail.html', build:'buildyourmazda-bt50.html' },
+      { name:'Mazda2 Sedan',      subtitle:'Elegant Sedan',       category:'car',    img:'assets/Images/VehiclesWebImages/Mazda2%20Original.png',         link:'mazda2-sedan-detail.html', build:'buildyourmazda-m2-sedan.html', boost:true },
+      { name:'Mazda2 Hatchback',  subtitle:'Agile Hatchback',     category:'car',    img:'assets/Images/VehiclesWebImages/Mazda-2%20HatchBack%20Original.png',link:'mazda2-hatch-detail.html', build:'buildyourmazda-m2-hatch.html' }
+    ];
+
+    const vehiclesTrigger = document.getElementById('vehicles-trigger');
+    const vehiclesDropdown = document.getElementById('vehicles-dropdown');
+    const aboutTrigger = document.getElementById('about-trigger');
+    const aboutDropdown = document.getElementById('about-dropdown');
+    const ownersTrigger = document.getElementById('owners-trigger');
+    const ownersDropdown = document.getElementById('owners-dropdown');
+    const closeBtn = document.getElementById('dropdown-close-btn');
+    const subNavbar = document.getElementById('subNavbar');
+
+    const filterLinks = document.querySelectorAll('.dropdown-sidebar a');
+    const dropdownVehicleGrid = document.querySelector('.dropdown-content .vehicle-grid');
+
+    function setAria(drop, trigger, open){
+      if(!drop || !trigger) return;
+      drop.setAttribute('aria-hidden', String(!open));
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+    function setSubNavHidden(hide){
+      if(!subNavbar) return;
+      subNavbar.classList.toggle('hidden', !!hide);
+    }
+    function closeAllDropdowns(){
+      vehiclesDropdown?.classList.remove('active');
+      aboutDropdown?.classList.remove('active');
+      ownersDropdown?.classList.remove('active');
+      setAria(vehiclesDropdown, vehiclesTrigger, false);
+      setAria(aboutDropdown, aboutTrigger, false);
+      setAria(ownersDropdown, ownersTrigger, false);
+      setSubNavHidden(false); // re-show subnav when all dropdowns are closed
+    }
+
+    function vehicleCardForDropdown(v){
+      return `
+        <div class="vehicle-item" data-category="${v.category}">
+          <a href="${v.link}">
+            <img src="${v.img}" alt="${v.name}">
+          </a>
+          <h3>${v.name}</h3>
+          <p class="subtitle">${v.subtitle}</p>
+          <div class="vehicle-cta">
+            <a href="${v.link}">Explore</a>
+            <a href="${v.build || ('build.html?model=' + encodeURIComponent(v.name))}">Build</a>
+          </div>
+        </div>`;
+    }
+
+    function populateVehiclesDropdown(filter='all'){
+      if(!dropdownVehicleGrid) return;
+      dropdownVehicleGrid.innerHTML='';
+      const list=(filter==='all')?vehicles:vehicles.filter(v=>v.category===filter);
+      dropdownVehicleGrid.innerHTML = list.map(vehicleCardForDropdown).join('');
+    }
+
+    vehiclesTrigger?.addEventListener('click',e=>{
+      e.preventDefault();
+      const willOpen = !vehiclesDropdown.classList.contains('active');
+      closeAllDropdowns();
+      if(willOpen){
+        vehiclesDropdown.classList.add('active');
+        setAria(vehiclesDropdown, vehiclesTrigger, true);
+        populateVehiclesDropdown();
+        setSubNavHidden(true); // hide subnav when dropdown opens
+      }
+    });
+    aboutTrigger?.addEventListener('click',e=>{
+      e.preventDefault(); e.stopPropagation();
+      const willOpen=!aboutDropdown.classList.contains('active');
+      closeAllDropdowns();
+      if(willOpen){
+        aboutDropdown.classList.add('active');
+        setAria(aboutDropdown, aboutTrigger, true);
+        setSubNavHidden(true);
+      }
+    });
+    ownersTrigger?.addEventListener('click',e=>{
+      e.preventDefault(); e.stopPropagation();
+      const willOpen=!ownersDropdown.classList.contains('active');
+      closeAllDropdowns();
+      if(willOpen){
+        ownersDropdown.classList.add('active');
+        setAria(ownersDropdown, ownersTrigger, true);
+        setSubNavHidden(true);
+      }
+    });
+    closeBtn?.addEventListener('click',()=>closeAllDropdowns());
+
+    document.addEventListener('click',e=>{
+      const inAny =
+        (vehiclesDropdown && (vehiclesDropdown.contains(e.target) || vehiclesTrigger?.contains(e.target))) ||
+        (aboutDropdown && (aboutDropdown.contains(e.target) || aboutTrigger?.contains(e.target))) ||
+        (ownersDropdown && (ownersDropdown.contains(e.target) || ownersTrigger?.contains(e.target)));
+      if(!inAny) closeAllDropdowns();
+    });
+
+    filterLinks.forEach(link=>{
+      link.addEventListener('click',function(e){
+        e.preventDefault();
+        filterLinks.forEach(l=>l.parentElement.classList.remove('active'));
+        this.parentElement.classList.add('active');
+        populateVehiclesDropdown(this.dataset.filter);
+      });
+    });
+
+    // Keyboard support + Esc to close
+    [vehiclesTrigger, aboutTrigger, ownersTrigger].forEach(tr => {
+      tr?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tr.click(); }
+      });
+    });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllDropdowns(); });
+
+    /* ===== Subnav underline + active color (kept) ===== */
+    (function(){
+      const list=qs('#subLinks'), line=qs('#subUnderline'); if(!list||!line) return;
+      const links=[...list.querySelectorAll('a')];
+      const setPos=(el)=>{if(!el) return; const r=el.getBoundingClientRect(), w=list.getBoundingClientRect(); line.style.left=(r.left - w.left)+'px'; line.style.width=r.width+'px';};
+      const activate=(el)=>{links.forEach(a=>a.classList.remove('active')); el.classList.add('active'); setPos(el);};
+      setTimeout(()=>{ const a=list.querySelector('a'); a && activate(a); },140);
+      list.addEventListener('mouseover',e=>{if(e.target.tagName==='A') setPos(e.target);});
+      list.addEventListener('click',e=>{if(e.target.tagName==='A') activate(e.target);});
+      const map=new Map(links.map(a=>[a.getAttribute('href').replace('#',''), a]));
+      const sections=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
+      const io=new IntersectionObserver(es=>{es.forEach(entry=>{ if(entry.isIntersecting){ const a=map.get(entry.target.id); if(a) activate(a); } });},{root:null,rootMargin:'0px 0px -55% 0px',threshold:0.01});
+      sections.forEach(sec=>io.observe(sec));
+    })();
+
+    /* ===== HERO micro-anim + CTA reveal (optional) ===== */
+    (function () {
+      const t = document.querySelector('.hero h1');
+      const s = document.querySelector('.hero .hero-sub');
+      const cta = document.querySelector('.ghost-btn');
+      if (t && s && cta) { cta.style.opacity = 1; cta.style.pointerEvents = 'auto'; }
+    })();
+
+    /* ===== Auto-hide main navbar on scroll; sub-nav stays visible ===== */
+    (function () {
+      const header = document.getElementById('header');
+      if (!header) return;
+      let lastY = window.pageYOffset || 0;
+      window.addEventListener('scroll', () => {
+        const y = window.pageYOffset || 0;
+        if (y > lastY && y > 120) header.classList.add('hide');
+        else header.classList.remove('hide');
+        lastY = y;
+      }, { passive: true });
+
+      // Close dropdowns when the user scrolls
+      window.addEventListener('scroll', () => {
+        if (vehiclesDropdown?.classList.contains('active') ||
+            aboutDropdown?.classList.contains('active') ||
+            ownersDropdown?.classList.contains('active')) {
+          closeAllDropdowns();
+        }
+      }, { passive: true });
+    })();
+
+    /* === 360° Viewer (kept) === */
+    (function(){
+      const FRAME_COUNT = 24;
+      const image = qs('#viewerImage');
+      const overlay = qs('#viewerOverlay');
+      const title = qs('#colorTitle');
+      if (!image) return;
+
+      let currentFolder = 'assets/Build Your Mazda/CX-60/Deep Crystal Blue Mica/';
+      let dragging = false, lastX = 0;
+      let idxFloat = 1;
+      let idx = 1;
+
+      const pad3 = n => String(n).padStart(3,'0');
+      const enc = p => encodeURI(p).replace(/#/g,'%23');
+      const srcFor = i => enc(`${currentFolder}${pad3(i)}.jpg`);
+      const wrap = (n,m) => { n%=m; return n<0?n+m:n; };
+
+      const show = i => { const src = srcFor(i); if (image.getAttribute('src') !== src) image.setAttribute('src', src); };
+      const preloadAround = (center) => {
+        const near = [-2,-1,0,1,2];
+        near.forEach(off=>{
+          const j = wrap(Math.round(center)+off, FRAME_COUNT) || 0;
+          const im = new Image(); im.src = srcFor((j||FRAME_COUNT)+1);
+        });
+      };
+
+      async function initFolder(){
+        return new Promise(resolve=>{
+          const t = new Image();
+          t.onload = () => { overlay.classList.remove('hidden'); show(1); preloadAround(1); resolve(true); };
+          t.onerror = () => { overlay.classList.add('hidden'); image.alt='360 image sequence not found'; image.src='https://placehold.co/1600x900/fff/000?text=360+Images+Not+Found'; resolve(false); };
+          t.src = srcFor(1);
+        });
+      }
+
+      function startDrag(x, id){
+        dragging = true; lastX = x; image.style.cursor='grabbing';
+        if(id!=null){ try{ image.setPointerCapture(id); }catch(_){ } }
+        overlay.classList.add('hidden');
+      }
+      function moveDrag(x){
+        if(!dragging) return;
+        const dx = x - lastX;
+        lastX = x;
+        const width = image.clientWidth || 1;
+        const framesPerPixel = FRAME_COUNT / width;
+        idxFloat = wrap(idxFloat - dx * framesPerPixel, FRAME_COUNT);
+        const n = Math.round(idxFloat) || 0;
+        const nextIdx = (n<=0?FRAME_COUNT:n);
+        if(nextIdx !== idx){
+          idx = nextIdx;
+          show(idx);
+          preloadAround(idx);
+        }
+      }
+      function endDrag(id){
+        if(!dragging) return;
+        dragging = false; image.style.cursor='grab';
+        if(id!=null){ try{ image.releasePointerCapture(id); }catch(_){ } }
+      }
+
+      const shell = image.closest('.viewer-shell') || image;
+
+      shell.addEventListener('pointerdown', e => {
+        if(e.button===2) return;
+        startDrag(e.clientX, e.pointerId);
+        e.preventDefault();
+      }, {passive:false});
+
+      shell.addEventListener('pointermove', e => {
+        moveDrag(e.clientX);
+        e.preventDefault();
+      }, {passive:false});
+
+      shell.addEventListener('pointerup', e => { endDrag(e.pointerId); });
+      shell.addEventListener('pointercancel', e => { endDrag(e.pointerId); });
+      image.addEventListener('dragstart', e => e.preventDefault());
+
+      image.tabIndex = 0;
+      image.addEventListener('keydown', e => {
+        if(e.key==='ArrowLeft'){ e.preventDefault(); idx = (idx-2+FRAME_COUNT)%FRAME_COUNT + 1; idxFloat = idx; show(idx); }
+        if(e.key==='ArrowRight'){ e.preventDefault(); idx = (idx%FRAME_COUNT) + 1; idxFloat = idx; show(idx); }
+      });
+
+      qs('#spinLeft')?.addEventListener('click', () => { idx = (idx-2+FRAME_COUNT)%FRAME_COUNT + 1; idxFloat = idx; show(idx); });
+      qs('#spinRight')?.addEventListener('click', () => { idx = (idx%FRAME_COUNT) + 1; idxFloat = idx; show(idx); });
+
+      qsa('.picker .pick').forEach(btn=>{
+        btn.addEventListener('click', async () => {
+          qsa('.picker .pick').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFolder = btn.dataset.folder || currentFolder;
+          title.textContent = btn.dataset.color || btn.querySelector('.name')?.textContent || title.textContent;
+          idx = 1; idxFloat = 1;
+          overlay.classList.remove('hidden');
+          await initFolder();
+        });
+      });
+
+      initFolder();
+    })();
+
+    /* Specs tabs (kept) */
+    (function(){
+      const tabs=document.querySelectorAll('.specs-brochure-tab');
+      tabs.forEach(t=>t.addEventListener('click',()=>{
+        tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active');
+        qs('#specs-content').classList.toggle('active', t.dataset.tab==='specs');
+        qs('#brochure-content').classList.toggle('active', t.dataset.tab==='brochure');
+      }));
+    })();
+
+
+    // === Overview pills: Performance / Technology / Design ===
+(function () {
+  const wrap = document.getElementById('ovTabs');
+  if (!wrap) return;
+
+  const btns = Array.from(wrap.querySelectorAll('button'));
+  const panels = [document.getElementById('ov-perf'),
+                  document.getElementById('ov-tech'),
+                  document.getElementById('ov-design')];
+
+  function activate(i){
+    btns.forEach((b,bi)=>{
+      b.classList.toggle('active', bi===i);
+      b.setAttribute('aria-selected', bi===i ? 'true' : 'false');
+      b.setAttribute('tabindex', bi===i ? '0' : '-1');
+    });
+    panels.forEach((p,pi)=> p && p.classList.toggle('active', pi===i));
+  }
+
+  // clicks
+  btns.forEach((b,i)=> b.addEventListener('click', ()=>activate(i)));
+
+  // keyboard (arrows)
+  wrap.setAttribute('role','tablist');
+  btns.forEach((b,i)=>{
+    b.setAttribute('role','tab');
+    b.addEventListener('keydown', e=>{
+      if(e.key==='ArrowRight'){ e.preventDefault(); const ni=(i+1)%btns.length; btns[ni].focus(); activate(ni); }
+      if(e.key==='ArrowLeft'){  e.preventDefault(); const ni=(i-1+btns.length)%btns.length; btns[ni].focus(); activate(ni); }
+    });
+  });
+
+  // init from current .active or default to first
+  const initial = Math.max(0, btns.findIndex(b=>b.classList.contains('active')));
+  activate(initial);
+})();
+    /* Background videos — lazy attach + autoplay/pause (kept) */
+    (function(){
+      const vids=qsa('.bg-video');
+      const attachSource=(v)=>{
+        if(v.dataset.attached==='1') return;
+        const s=document.createElement('source');
+        s.type='video/mp4';
+        s.src=encodeURI(v.dataset.src || v.getAttribute('data-src') || '');
+        v.appendChild(s);
+        v.dataset.attached='1';
+      };
+      const tryPlay=(v)=>v.play().catch(()=>{});
+      const io=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          const v=e.target;
+          if(e.isIntersecting){
+            attachSource(v);
+            if(v.readyState>=2) tryPlay(v);
+            else v.addEventListener('canplay',()=>tryPlay(v),{once:true});
+          }else{
+            v.pause();
+          }
+        });
+      },{threshold:.25, rootMargin:'0px 0px -10% 0px'});
+      vids.forEach(v=>io.observe(v));
+    })();
+
+    /* Tech videos — auto play/pause (kept) */
+    (function(){
+      const vids=document.querySelectorAll('.tease-video');
+      const io=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          const v=e.target;
+          if(e.isIntersecting){ v.play().catch(()=>{}); }
+          else { v.pause(); v.currentTime=0; }
+        });
+      },{threshold:.6,rootMargin:'0px 0px -20% 0px'});
+      vids.forEach(v=>io.observe(v));
+    })();
+
+    /* Safety slider — kept */
+    (function(){
+      const root=qs('#safetySlider'); if(!root) return;
+      const rail=root.querySelector('.rail');
+      const slides=[...rail.children];
+      const prev=root.querySelector('.s-prev'), next=root.querySelector('.s-next');
+      const dotsWrap=qs('#safetyDots');
+      let i=0;
+
+      const gap = () => parseFloat(getComputedStyle(slides[0]).marginRight || '0');
+      const stepPx = () => slides[0].getBoundingClientRect().width + gap();
+      const perView = () => Math.max(1, Math.round((root.clientWidth + gap()) / stepPx()));
+      const maxIndex = () => Math.max(0, slides.length - perView());
+      const clamp = (n,min,max)=>Math.max(min,Math.min(n,max));
+
+      function buildDots(){
+        dotsWrap.innerHTML='';
+        for(let d=0; d<=maxIndex(); d++){
+          const dot=document.createElement('span');
+          dot.className='dot'+(d===i?' active':'');
+          dot.addEventListener('click',()=>{ i=d; update(); });
+          dotsWrap.appendChild(dot);
+        }
+      }
+
+      function update(){
+        const max=maxIndex();
+        i = clamp(i,0,max);
+        rail.style.transform = `translateX(${-i*stepPx()}px)`;
+        dotsWrap.querySelectorAll('.dot').forEach((d,di)=>d.classList.toggle('active',di===i));
+        prev.disabled = (i<=0);
+        next.disabled = (i>=max);
+        const start = i;
+        const end = i + perView() - 1;
+        slides.forEach((s,idx)=>{
+          const v=s.querySelector('video'); if(!v) return;
+          if(idx>=start && idx<=end){ v.play().catch(()=>{}); }
+          else { v.pause(); v.currentTime=0; }
+        });
+      }
+
+      prev.addEventListener('click',()=>{ i--; update(); });
+      next.addEventListener('click',()=>{ i++; update(); });
+
+      root.setAttribute('tabindex','0');
+      root.addEventListener('keydown',e=>{
+        if(e.key==='ArrowLeft'){ e.preventDefault(); i--; update(); }
+        if(e.key==='ArrowRight'){ e.preventDefault(); i++; update(); }
+      });
+
+      function inView(){
+        const r=root.getBoundingClientRect();
+        return r.top < window.innerHeight*0.9 && r.bottom > window.innerHeight*0.1;
+      }
+      document.addEventListener('keydown',e=>{
+        if(!inView()) return;
+        if(e.key==='ArrowLeft'){ e.preventDefault(); i--; update(); }
+        if(e.key==='ArrowRight'){ e.preventDefault(); i++; update(); }
+      });
+
+      let startX=null;
+      root.addEventListener('pointerdown',e=>{ startX=e.clientX; root.setPointerCapture?.(e.pointerId); });
+      root.addEventListener('pointerup',e=>{
+        if(startX==null) return;
+        const dx=e.clientX-startX;
+        const thresh=Math.max(30, stepPx()*0.15);
+        if(dx>thresh) { i--; update(); }
+        else if(dx<-thresh) { i++; update(); }
+        startX=null;
+      });
+
+      window.addEventListener('resize',()=>{ buildDots(); update(); });
+      buildDots(); update();
+
+      const io=new IntersectionObserver(es=>{
+        es.forEach(e=>{
+          if(!e.isIntersecting){ root.querySelectorAll('video').forEach(v=>v.pause()); }
+          else { update(); }
+        });
+      },{threshold:.35});
+      io.observe(root);
+    })();
+    
+
+    /* Reveal on scroll (kept) */
+    (function(){
+      const els=document.querySelectorAll('.reveal');
+      const io=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      },{threshold:.15});
+      els.forEach(el=>io.observe(el));
+    })();
+
+    /* Parallax layers (kept) */
+    (function(){
+      const items=document.querySelectorAll('.parallax-media');
+      let ticking=false;
+      function onScroll(){
+        if(ticking) return; ticking=true;
+        requestAnimationFrame(()=>{
+          const vh=window.innerHeight;
+          items.forEach(el=>{
+            const speed=parseFloat(el.dataset.parallax||0.2);
+            const rect=el.getBoundingClientRect();
+            const offset=((rect.top + rect.height/2) - vh/2) * -speed;
+            el.style.transform=`translate3d(0, ${offset}px, 0)`;
+          });
+          ticking=false;
+        });
+      }
+      window.addEventListener('scroll',onScroll,{passive:true});
+      window.addEventListener('resize',onScroll);
+      onScroll();
+    })();
+
+    /* Gallery (kept) */
+    (function(){
+      const GALLERIES = {
+        alive: [
+          {src:"assets/Images/Mazda CX-60/MAZDA MAKES YOU FEEL ALIVE/01.jpg", cap:"Artisans and engineers pour human energy into every detail."},
+          {src:"assets/Images/Mazda CX-60/MAZDA MAKES YOU FEEL ALIVE/02.jpg", cap:"Design that awakens senses and heightens reflexes."},
+          {src:"assets/Images/Mazda CX-60/MAZDA MAKES YOU FEEL ALIVE/03.jpg", cap:"Joy of being alive—found in every mile."},
+        ],
+        kodo: [
+          {src:"assets/Images/Mazda CX-60/KODO DESIGN. REFINED FOR A NEW ERA/1.jpg", cap:"Bold rear-drive proportions and long hood stance."},
+          {src:"assets/Images/Mazda CX-60/KODO DESIGN. REFINED FOR A NEW ERA/2.jpg", cap:"Sculpted surfaces reflect harmony of elegance and strength."},
+          {src:"assets/Images/Mazda CX-60/KODO DESIGN. REFINED FOR A NEW ERA/3.jpg", cap:"Kodo—Soul of Motion—alive in every contour."},
+        ],
+        craft: [
+          {src:"assets/Images/Mazda CX-60/METICULOUS JAPANESE CRAFTSMANSHIP/01 (2).jpg", cap:"Takumi craftsmanship throughout the cabin."},
+          {src:"assets/Images/Mazda CX-60/METICULOUS JAPANESE CRAFTSMANSHIP/02.jpg", cap:"Harmonious textures and refined switchgear."},
+          {src:"assets/Images/Mazda CX-60/METICULOUS JAPANESE CRAFTSMANSHIP/03.jpg", cap:"Light-filled space focused on driver and passengers."},
+          {src:"assets/Images/Mazda CX-60/METICULOUS JAPANESE CRAFTSMANSHIP/04.jpg", cap:"Attention to detail you can feel."},
+          {src:"assets/Images/Mazda CX-60/METICULOUS JAPANESE CRAFTSMANSHIP/05.jpg", cap:"Purposeful forms, considered ergonomics."},
+        ],
+        balance: [
+          {src:"assets/Images/Mazda CX-60/BALANCE OF POWER/01.jpg", cap:"2.5L Skyactiv-G: balanced power, efficiency and smooth response."},
+          {src:"assets/Images/Mazda CX-60/BALANCE OF POWER/02.jpg", cap:"Chassis and drivetrain tuned for confident control."},
+          {src:"assets/Images/Mazda CX-60/BALANCE OF POWER/03.jpg", cap:"Harmony between energy and composure on every road."},
+        ]
+      };
+
+      const modal=qs('#gallery'), img=qs('#gImage'), prev=qs('#gPrev'), next=qs('#gNext'), close=qs('#gClose'), count=qs('#gCount'), caption=qs('#gCaption');
+      let list=[], i=0;
+
+      function show(idx){
+        if(!list.length) return;
+        i=(idx+list.length)%list.length;
+        const item=list[i];
+        img.src=item.src;
+        img.onerror=()=>{img.src='https://placehold.co/1200x800?text=Image+not+found';};
+        caption.textContent=item.cap || "";
+        count.textContent=`image ${i+1} of ${list.length}`;
+      }
+      function open(key){
+        list=(GALLERIES[key]||[]).slice();
+        if(!list.length) return;
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden','false');
+        show(0);
+      }
+      function closeModal(){
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden','true');
+        img.src='';
+      }
+      document.addEventListener('click',e=>{
+        const btn=e.target.closest('[data-gallery]');
+        if(btn){ e.preventDefault(); open(btn.dataset.gallery); }
+      });
+      prev.addEventListener('click',()=>show(i-1));
+      next.addEventListener('click',()=>show(i+1));
+      close.addEventListener('click',closeModal);
+      modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+      document.addEventListener('keydown',e=>{
+        if(!modal.classList.contains('show')) return;
+        if(e.key==='Escape') closeModal();
+        if(e.key==='ArrowLeft') show(i-1);
+        if(e.key==='ArrowRight') show(i+1);
+      });
+    })();
+
+  /* ===== Footer accordion (kept) ===== */
+  (function () {
+    const footerTab=document.querySelector('.footer-tab');
+    const footerPanel=document.getElementById('contact-details-panel');
+    footerTab?.addEventListener('click',()=>{
+      const expanded = footerTab.getAttribute('aria-expanded') === 'true';
+      footerTab.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) { footerPanel.setAttribute('hidden',''); }
+      else { footerPanel.removeAttribute('hidden'); }
+    });
+  })();
+  });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

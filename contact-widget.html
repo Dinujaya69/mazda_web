@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact Widget</title>
+
+<style>
+  :root{
+    --red:#d71921;
+    --red2:#a10006;
+    --ink:#111;
+    --muted:#666;
+    --bg:#fff;
+    --soft:#f6f6f6;
+    --border:#d9d9d9;
+    --radius:12px;
+    --elev:0 10px 30px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:transparent;color:var(--ink);-webkit-font-smoothing:antialiased; pointer-events:none;}
+
+  .fab, .cw__panel {
+    pointer-events: auto;
+  }
+
+  /* ===== UPDATED Floating button to match image style ===== */
+  .fab{
+    position:fixed; right:20px; bottom:20px;
+    width:64px; height:64px; border-radius:999px; /* Slightly larger for better presence */
+    display:flex; align-items:center; justify-content:center;
+    /* New 3D radial gradient */
+    background: radial-gradient(circle at 50% 35%, #e52d27, #b31217);
+    /* New soft glow and depth shadow */
+    box-shadow:
+      0px 10px 25px rgba(215, 25, 33, 0.4),
+      0px 5px 10px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor:pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+    z-index:2147483000;
+    color:#fff;
+  }
+  .fab:hover{
+    transform: translateY(-3px);
+    box-shadow:
+      0px 14px 30px rgba(215, 25, 33, 0.5),
+      0px 8px 15px rgba(0, 0, 0, 0.2);
+  }
+  .fab:active{
+      transform: translateY(0px);
+  }
+  .fab svg{
+    width:34px;
+    height:34px;
+  }
+  .fab[hidden]{display:none!important}
+
+  /* ===== Overlay + panel ===== */
+  .cw{position:fixed; inset:0; display:flex; align-items:flex-start; justify-content:flex-end;
+      z-index:2147483001; }
+  .cw__scrim{position:absolute; inset:0; background:rgba(0,0,0,.45); opacity:0; transition:opacity .25s ease;}
+  .cw__panel{
+    position:relative; margin:14px;
+    width:min(700px, 92vw); max-height:calc(100vh - 28px); display:flex; flex-direction:column;
+    background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden;
+    transform:translateY(8px); opacity:0; transition:transform .25s ease, opacity .25s ease;
+    color:#111; box-shadow:var(--elev);
+  }
+  .cw.open .cw__scrim{opacity:1;}
+  .cw.open .cw__panel{opacity:1; transform:translateY(0)}
+  @media (max-width:720px){ .cw__panel{width:min(420px, 92vw)} }
+
+  /* Header */
+  .cw__head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+            background:#333; color:#fff; padding:12px 14px; flex-shrink: 0;}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand img{height:28px; width:auto; object-fit:contain}
+  .brand .txt{line-height:1.1}
+  .brand .txt p{margin:0; font-size:.78rem; color:#cfcfcf}
+  .brand .txt h4{margin:0; font-size:1.05rem; letter-spacing:.1em}
+  .close{appearance:none;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1}
+
+  /* Body */
+  .cw__body{display:flex; overflow:auto}
+  .form-col{flex:1; padding:14px}
+  .info-col{flex:1; padding:14px; background:var(--soft); border-left:1px solid var(--border)}
+  @media (max-width:720px){ .cw__body{flex-direction:column} .info-col{display:none} }
+
+  /* Form fields */
+  .label{display:block; margin:0 0 .35rem; font-weight:800; color:#444; font-size:.78rem; letter-spacing:.08em}
+  .field{width:100%; padding:.72rem .8rem; margin:0 0 .9rem; font-size:1rem; border:1px solid #cfcfcf; border-radius:8px; background:#fff; transition:border-color .2s ease, box-shadow .2s ease}
+  .field:focus{outline:none; border-color:#222; box-shadow:0 0 0 3px rgba(0,0,0,.05)}
+  textarea.field{min-height:96px; resize:vertical}
+  .btn{width:100%; padding:.9rem 1.1rem; border:0; border-radius:8px; color:#fff; background:#111; font-weight:800; letter-spacing:.1em; text-transform:uppercase; cursor:pointer}
+  .btn:hover{background:#444}
+
+  /* Info column */
+  .info h5{margin:.5rem 0 .25rem; font-size:.95rem; letter-spacing:.06em}
+  .info p{margin:.15rem 0; color:#333}
+  .info a{color:#111; text-decoration:none; border-bottom:1px dotted #bbb}
+  .info a:hover{color:var(--red)}
+
+  /* Toast */
+  .toast{position:fixed; right:20px; bottom:20px; background:#0f5132; color:#fff; padding:12px 14px;
+         border-radius:10px; border:1px solid rgba(255,255,255,.15); box-shadow:var(--elev);
+         opacity:0; transform:translateY(6px); transition:opacity .2s, transform .2s; z-index:2147483002}
+  .toast.show{opacity:1; transform:translateY(0)}
+  .toast.error{background:#842029}
+
+  /* a11y honeypot */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<button id="cwFab" class="fab" aria-label="Enquire now — open contact form" aria-controls="cwPanel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"></path>
+    </svg>
+</button>
+
+<div id="cw" class="cw" aria-hidden="true">
+  <div id="cwScrim" class="cw__scrim"></div>
+
+  <section id="cwPanel" class="cw__panel" role="dialog" aria-modal="true" aria-labelledby="cwTitle">
+    <header class="cw__head">
+      <div class="brand">
+        <img src="assets/Images/Logo/Mazda nav and footer logo.png" alt="Mazda" onerror="this.style.display='none'">
+        <div class="txt">
+          <p>WE ARE HERE</p>
+          <h4 id="cwTitle">LET'S CHAT</h4>
+        </div>
+      </div>
+      <button id="cwClose" class="close" aria-label="Close">×</button>
+    </header>
+
+    <div class="cw__body">
+      <div class="form-col">
+        <form id="contactForm" novalidate>
+          <label class="label" for="recipient">SELECT A SERVICE</label>
+          <select id="recipient" class="field" required>
+            <option value="general">GENERAL INQUIRY</option>
+            <option value="sales_manager">SALES</option>
+            <option value="spare_parts_manager">SPARE PARTS</option>
+            <option value="workshop_manager">WORKSHOP</option>
+          </select>
+
+          <label class="label" for="name">YOUR NAME</label>
+          <input id="name" class="field" type="text" placeholder="Enter your full name" required>
+
+          <label class="label" for="email">EMAIL ADDRESS</label>
+          <input id="email" class="field" type="email" placeholder="Enter your email address" required>
+
+          <label class="label" for="phone">CONTACT NUMBER</label>
+          <input id="phone" class="field" type="tel" placeholder="Enter your phone number">
+
+          <label class="label" for="message">YOUR MESSAGE</label>
+          <textarea id="message" class="field" placeholder="Type your message here..." required></textarea>
+
+          <button type="submit" class="btn">SEND MESSAGE</button>
+
+          <input id="company" name="company" type="text" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </form>
+      </div>
+
+      <aside class="info-col">
+        <div class="info">
+          <h5>OUR CONTACT DETAILS</h5>
+
+          <h5 style="margin-top:.8rem;">HEAD OFFICE</h5>
+          <p>SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</p>
+          <p>No 449, Negambo Road, Peliyagoda, Sri Lanka.</p>
+          <p><strong>Phone:</strong> <a href="tel:+94117699555">0117 699 555</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+
+          <h5 style="margin-top:1rem;">COLONIAL MOTORS (CEYLON) LTD</h5>
+          <p>SERVICE CENTER &amp; SPARE PARTS</p>
+          <p>No 41/35, Nagahamulla road, Thalangama south, Pelawaththa, Baththaramulla Sri Lanka.</p>
+          <p><strong>Phone:</strong> <a href="tel:+9412785800">0112 785 800</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+
+          <h5 style="margin-top:1rem;">BUSINESS HOURS</h5>
+          <p>Monday - Friday: 8:30 AM - 5:00 PM</p>
+          <p>Saturday: 9:00 AM - 1:00 PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function(){
+    const qs = new URLSearchParams(location.search);
+    const autoOpen = qs.get('open') === '1';
+    const nofab = qs.get('nofab') === '1';
+
+    const fab = document.getElementById('cwFab');
+    const shell = document.getElementById('cw');
+    const closeBtn = document.getElementById('cwClose');
+    const scrim = document.getElementById('cwScrim');
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+
+    function post(state){
+      try{ parent.postMessage({type:'contact-widget', state}, '*'); }catch(e){}
+    }
+    function openPanel(){
+      shell.classList.add('open');
+      shell.setAttribute('aria-hidden','false');
+      fab.setAttribute('aria-expanded','true');
+      const first = shell.querySelector('input,select,textarea');
+      first && first.focus({preventScroll:true});
+      post('open');
+    }
+    function closePanel(){
+      shell.classList.remove('open');
+      shell.setAttribute('aria-hidden','true');
+      fab.setAttribute('aria-expanded','false');
+      fab.focus({preventScroll:true});
+      post('close');
+    }
+    function toggle(){ shell.classList.contains('open') ? closePanel() : openPanel(); }
+
+    // Events
+    fab.addEventListener('click', toggle);
+    closeBtn.addEventListener('click', closePanel);
+    scrim.addEventListener('click', closePanel);
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && shell.classList.contains('open')) closePanel(); });
+
+    // Parent -> widget (optional)
+    window.addEventListener('message', e=>{
+      const d = e.data || {};
+      if(d.type !== 'contact-widget') return;
+      if(d.cmd === 'open') openPanel();
+      if(d.cmd === 'close') closePanel();
+      if(d.cmd === 'toggle') toggle();
+    });
+
+    // Form submit
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const data = {
+        recipient: document.getElementById('recipient').value.trim(),
+        name:      document.getElementById('name').value.trim(),
+        email:     document.getElementById('email').value.trim(),
+        phone:     document.getElementById('phone').value.trim(),
+        message:   document.getElementById('message').value.trim(),
+        bot:       document.getElementById('company').value.trim()
+      };
+      if(data.bot) return; // honeypot
+
+      if(!data.name || !data.email || !data.message){
+        showToast('Please complete required fields.', true);
+        return;
+      }
+
+      // TODO: send to your backend here (fetch/POST). For now just success:
+      showToast(`Thank you, ${data.name}! We will get back to you shortly.`);
+      form.reset();
+      // Automatically close the panel after successful submission
+      setTimeout(closePanel, 500);
+    });
+
+    function showToast(msg, isError){
+      toast.textContent = msg;
+      toast.className = 'toast' + (isError ? ' error' : '');
+      requestAnimationFrame(()=>toast.classList.add('show'));
+      setTimeout(()=>toast.classList.remove('show'), 3200);
+    }
+
+    // URL params
+    if(nofab) fab.hidden = true;
+    if(autoOpen) openPanel();
+  })();
+</script>
+</body>
+</html>
+
+
+

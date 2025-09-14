@@ -1,0 +1,965 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mazda | The Soul of Motion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">         
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+   
+    /* Mazda Type Text — Regular 400 */
+    @font-face{
+      font-family:"Mazda Type Text";
+      src:
+        local("Mazda Type Text"),
+        local("MazdaTypeText-Regular"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Regular.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Regular.woff") format("woff");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type Text — Medium 500 */
+    @font-face{
+      font-family:"Mazda Type Text";
+      src:
+        local("Mazda Type Text Medium"),
+        local("MazdaTypeText-Medium"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Medium.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Medium.woff") format("woff");
+      font-weight:500; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type Text — Bold 700 */
+    @font-face{
+      font-family:"Mazda Type Text";
+      src:
+        local("Mazda Type Text Bold"),
+        local("MazdaTypeText-Bold"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Bold.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaTypeText-Bold.woff") format("woff");
+      font-weight:700; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type (Display) — Bold 700 */
+    @font-face{
+      font-family:"Mazda Type";
+      src:
+        local("Mazda Type Bold"),
+        local("MazdaType-Bold"),
+        url("assets/fonts/mazda-type/MazdaType-Bold.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaType-Bold.woff") format("woff");
+      font-weight:700; font-style:normal; font-display:swap;
+    }
+    /* Mazda Type (Display) — ExtraBold 800 */
+    @font-face{
+      font-family:"Mazda Type";
+      src:
+        local("Mazda Type ExtraBold"),
+        local("MazdaType-Extrabold"),
+        url("assets/fonts/mazda-type/MazdaType-Extrabold.woff2") format("woff2"),
+        url("assets/fonts/mazda-type/MazdaType-Extrabold.woff") format("woff");
+      font-weight:800; font-style:normal; font-display:swap;
+    }
+
+    :root{
+      --brand-red:#e40000;
+      --brand-black:#0a0a0a;
+      --brand-white:#fff;
+
+      --transition-fast:.3s ease;
+
+      /* Header sizing */
+      --header-h:88px;
+      --header-h-sm:64px;
+
+      /* Typography system (UPDATED to MazdaType pattern) */
+      --ff-head: "Mazda Type", "Mazda Type Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --ff-body: "Mazda Type Text", "Mazda Type", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --track-tight:-0.01em;
+      --track-ui:0.12em; /* Adjusted for Mazda Type */
+      --lh-body:1.55;  /* Adjusted for Mazda Type */
+      --lh-heading:1.15;
+      --lh-hero:1.05;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{font-size:16px}
+
+    body{
+      font-family:var(--ff-body);
+      background:#0a0a0a;
+      color:#fff;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+      transition:background-color .5s ease,color .5s ease;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      font-size:1rem;
+      line-height:var(--lh-body);
+      letter-spacing:var(--track-tight);
+    }
+    body.theme-light{ background:#ffffff; color:#111; }
+    body.theme-dark { background:#0a0a0a; color:#fff; }
+
+    body.nav-open{overflow:hidden}
+    #main-content{opacity:0;transition:opacity .6s ease}
+
+    /* Headings — now MazdaType via --ff-head */
+    h1,h2,h3,h4,h5,h6{
+      font-family:var(--ff-head);
+      font-weight:800; /* Adjusted for impact */
+      line-height:var(--lh-heading);
+      letter-spacing:var(--track-ui); /* Using UI track for headings */
+      text-transform:uppercase;
+      margin:0 0 .5em;
+      color:inherit;
+    }
+
+    .hero h1{
+      font-weight:800;
+      font-size:clamp(2.5rem,6vw,4rem);
+      line-height:var(--lh-hero);
+    }
+
+    .section-title, h2{
+      font-size:clamp(1.75rem,3.5vw,2.5rem);
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    h3{ font-size:clamp(1.375rem,2.8vw,1.75rem); }
+
+    .lead{
+      font-family:var(--ff-body);
+      font-weight:400;
+      font-size:clamp(1.125rem,2vw,1.25rem);
+      line-height:1.6;
+      letter-spacing:var(--track-tight);
+      text-transform:none;
+    }
+
+    .overline{
+      font-family:var(--ff-body);
+      font-size:.875rem;
+      font-weight:500;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      opacity:.9;
+      display:block;
+      margin-bottom:.5rem;
+    }
+
+    .btn,.submit-button,.tab,.footer-tab,[data-role="label"]{
+      font-family:var(--ff-head);
+      font-weight:700;
+      font-size:clamp(.875rem,1.2vw,.9375rem);
+      text-transform:uppercase;
+      letter-spacing:var(--track-ui);
+    }
+
+    /* Sections */
+    .section-container{max-width:1400px;margin:0 auto;padding:120px 40px}
+
+    /* ======= HEADER / NAV ======= */
+    header{position:fixed;width:100%;z-index:1000;transition:var(--transition-fast);background:transparent}
+    nav{
+      display:flex;align-items:center;
+      max-width:1600px;margin:0 auto;padding:18px 40px;min-height:var(--header-h);
+      gap:16px;
+    }
+
+    .nav-logo img{height:clamp(40px,6vw,58px);display:block;filter:none;transition:transform .25s ease}
+    .nav-logo img:hover{transform:scale(1.02)}
+
+    .nav-links{display:flex;list-style:none;gap:28px;align-items:center;margin-left:auto;}
+    .nav-links a{
+      font-family:var(--ff-head);
+      color:currentColor;text-decoration:none;font-weight:700;
+      font-size:.875rem;letter-spacing:.12em;
+      transition:color .25s ease;
+      position:relative;padding-bottom:5px;text-transform:uppercase;line-height:1;
+    }
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--brand-red);transition:.25s ease}
+    .nav-links a:hover::after{width:100%}
+
+    .colonial-logo img{height:clamp(28px,4.8vw,42px);display:block;filter:none;}
+    header.light-theme .nav-links a{color:#000}
+
+    /* ===== MODELS DROPDOWN ===== */
+    .vehicles-dropdown{
+      position:fixed;top:0;left:0;right:0;height:100vh;background:#fff;
+      z-index:1010;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;
+      display:flex;padding-top:calc(var(--header-h) + 10px)
+    }
+    .vehicles-dropdown.active{opacity:1;visibility:visible}
+    .dropdown-close{position:absolute;top:25px;right:40px;font-size:2rem;color:#222;cursor:pointer;background:none;border:none}
+    .dropdown-sidebar{width:300px;padding:40px;border-right:1px solid #e0e0e0;flex-shrink:0}
+    .dropdown-sidebar ul{list-style:none}
+    .dropdown-sidebar a{
+      font-family:var(--ff-head);
+      display:block;padding:12px 0;
+      font-size:.9375rem;
+      font-weight:700;text-decoration:none;color:#555;transition:.3s ease;text-transform:uppercase;letter-spacing:var(--track-ui)
+    }
+    .dropdown-sidebar a:hover{color:#111}
+    .dropdown-sidebar li.active a{color:#111}
+    .dropdown-content{flex-grow:1;padding:40px;overflow-y:auto}
+    .vehicle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px}
+    .vehicle-item{text-align:center}
+    .vehicle-item a{text-decoration:none;color:#222}
+    .vehicle-item img{width:100%;height:220px;object-fit:contain;margin-bottom:20px;transition:transform .4s ease}
+    .vehicle-item:hover img{transform:scale(1.05)}
+    .vehicle-item h3{font-family:var(--ff-head);font-weight:800;font-size:1.2rem;margin-bottom:6px;letter-spacing:.12em;text-transform:uppercase;color:#111}
+    .vehicle-item .subtitle{font-family:var(--ff-body);font-size:1rem;color:#666;font-weight:500;letter-spacing:var(--track-tight);margin-bottom:8px}
+    .vehicle-cta{display:flex;justify-content:center;gap:28px;margin-top:8px}
+    .vehicle-cta a{
+      font-family:var(--ff-head);
+      font-weight:800;font-size:0.95rem;letter-spacing:.14em;text-transform:uppercase;color:#111;
+      text-decoration:none;position:relative;padding-bottom:6px;
+    }
+    .vehicle-cta a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#111;transition:background .25s ease, transform .25s ease}
+    .vehicle-cta a:hover::after{background:var(--brand-red);transform:scaleX(1.05)}
+    .vehicle-item img.boost-scale{transform:scale(1.12)}
+    .vehicle-item:hover img.boost-scale{transform:scale(1.18)}
+
+    /* ===== ABOUT / OWNERS DROPDOWNS ===== */
+    .full-width-dropdown{position:fixed;top:var(--header-h);left:0;width:100%;background:#fff;z-index:990;padding:40px 80px;box-shadow:0 4px 15px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(-20px);transition:opacity .35s ease,visibility .35s ease,transform .35s ease;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px}
+    .full-width-dropdown.active{opacity:1;visibility:visible;transform:translateY(0)}
+    .dropdown-column h4{font-family:var(--ff-head);font-weight:700;letter-spacing:.12em;font-size:1.1rem;margin-bottom:20px;text-transform:uppercase;color:#000}
+    .dropdown-column ul{list-style:none}
+    .dropdown-column a{color:#000;text-decoration:none;display:block;padding:8px 0;font-size:.95rem;font-weight:500;letter-spacing:var(--track-tight);text-transform:none; font-family: var(--ff-body);}
+    .dropdown-column a:hover{color:var(--brand-red)}
+
+    #owners-dropdown{border-top:1px solid #eee;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+    #owners-dropdown .mega-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+    #owners-dropdown .left-wrap{grid-column:span 12}
+    #owners-dropdown .owners-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:1024px){#owners-dropdown .owners-cards{grid-template-columns:1fr}}
+    #owners-dropdown .owner-card{display:block;text-decoration:none;color:#111;background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;min-height:160px;transition:.22s}
+    #owners-dropdown .owner-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.06)}
+    #owners-dropdown .owner-card .icon{width:64px;height:64px;display:grid;place-content:center;border-radius:12px;background:#f6f6f6;margin-bottom:12px}
+    #owners-dropdown .owner-card .icon img{width:48px;height:48px;object-fit:contain}
+
+    /* Hero */
+    .hero{height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+    .hero-video-container{position:absolute;inset:0;z-index:0}
+    .hero-video{position:absolute;top:50%;left:50%;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%);z-index:1}
+    .video-overlay{position:absolute;inset:0;background:rgba(0,0,0,.3);z-index:2}
+    .hero-content{position:relative;padding:0 80px;z-index:3;max-width:1400px;margin:0 auto;width:100%}
+
+    /* Explore The Range */
+    .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;margin-bottom:50px;border-bottom:1px solid rgba(0,0,0,.15)}
+    .tab{cursor:pointer;padding:15px 10px;position:relative;color:#777}
+    .tab.active{color:var(--brand-red)}
+    .tab.active::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--brand-red)}
+    .range-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;justify-content:center;align-items:center}
+    .range-card{text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center}
+    .range-card img{width:100%;min-height:170px;max-height:220px;object-fit:contain;margin-bottom:15px;transition:.3s ease}
+    .range-card:hover img{transform:scale(1.03)}
+    .range-card img.boost-scale{transform:scale(1.12)}
+    .range-card:hover img.boost-scale{transform:scale(1.18)}
+    .range-card h3{font-family:var(--ff-head);font-weight:800;font-size:1.25rem;margin-bottom:6px;letter-spacing:.12em;text-transform:uppercase}
+    .range-card .subtitle{font-family:var(--ff-body);font-size:.95rem;color:#666;font-weight:500;letter-spacing:var(--track-tight)}
+    @media (min-width:1100px){
+      #range-grid.seven-layout{display:grid;grid-template-columns:repeat(12,1fr);gap:30px}
+      #range-grid.seven-layout .range-card{grid-column:span 3}
+      #range-grid.seven-layout .range-card:nth-child(5){grid-column:3 / span 3;}
+      #range-grid.seven-layout .range-card:nth-child(6){grid-column:6 / span 3;}
+      #range-grid.seven-layout .range-card:nth-child(7){grid-column:9 / span 3;}
+    }
+
+    /* ===== NEW: Owners Get More section ===== */
+    .owners-more{
+      max-width:1400px;
+      margin:0 auto;
+      padding:120px 40px 80px;
+    }
+    .owners-more h2{ margin-bottom:40px; }
+
+    /* Tight, centered badge row */
+    .owners-badges{
+      max-width:900px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(260px,1fr));
+      gap:24px;
+      justify-items:center;
+      align-items:start;
+    }
+    .owners-badge-item{ text-align:center; }
+    .owners-badge-item img{
+      max-width:380px;
+      width:100%;
+      height:auto;
+      display:block;
+      margin:0 auto 6px; /* tighter spacing under the badge image */
+    }
+    /* New compact pill badge directly under images */
+    .mini-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#111;
+      color:#fff;
+      font-family:var(--ff-head);
+      font-weight:800;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      font-size:.78rem;
+    }
+    .mini-badge i{ font-size:.9em; }
+
+    .badge-desc{
+      margin-top:4px;       /* sits close to the pill */
+      font-family:var(--ff-body);
+      font-size:1.0625rem;
+      line-height:1.5;
+      color:#111;           /* section is light themed */
+    }
+
+    /* Journey */
+    .journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px}
+    @media (min-width:768px){.journey-grid{grid-template-columns:repeat(2,1fr)}}
+    .journey-card{position:relative;overflow:hidden;aspect-ratio:4/3;text-decoration:none;display:block;border-radius:12px}
+    .journey-card__image,.journey-card__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+    .journey-card__video{opacity:0}
+    .journey-card__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 55%);z-index:1}
+    .journey-card__content{position:absolute;bottom:18px;left:18px;color:#fff;z-index:2}
+    .journey-card__content h4{font-family:var(--ff-head);letter-spacing:.12em}
+    .journey-card__badge{
+      position:absolute;top:14px;left:18px;z-index:3;
+      font-family:var(--ff-head);font-weight:800;text-transform:uppercase;
+      letter-spacing:.06em;color:#fff;
+      font-size:clamp(1.6rem,5vw,3rem);
+      text-shadow:0 10px 30px rgba(0,0,0,.6), 0 3px 10px rgba(0,0,0,.45);
+      pointer-events:none;
+    }
+    .journey-card:hover .journey-card__image{opacity:0}
+    .journey-card:hover .journey-card__video{opacity:1}
+    .journey-card.playing .journey-card__image{opacity:0}
+    .journey-card.playing .journey-card__video{opacity:1}
+
+    /* Footer */
+    footer{padding:80px 40px 30px}
+    .footer-main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:40px;padding-top:50px}
+    .footer-column h4{font-family:var(--ff-head);font-weight:700;letter-spacing:.12em;font-size:1.1rem;margin-bottom:20px;text-transform:uppercase}
+    .footer-column ul{list-style:none}
+    .footer-column a{color:inherit;opacity:.85;text-decoration:none;transition:color .3s ease,opacity .2s ease; font-family:var(--ff-body)}
+    .footer-column a:hover{color:var(--brand-red);opacity:1}
+    .footer-legal{max-width:1400px;margin:0 auto;border-top:1px solid rgba(127,127,127,.25);padding-top:20px;margin-top:40px;font-size:.85rem;opacity:.75}
+    .footer-legal a{color:inherit;text-decoration:none;margin-right:15px;transition:color .3s ease}
+    .footer-legal a:hover{color:var(--brand-red)}
+    .footer-social-section{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(127,127,127,.25);text-align:center}
+    .footer-social-section h4{margin:0}
+    .footer-social-icons{display:flex;gap:26px;font-size:2rem;align-items:center}
+    .footer-social-icons a{color:inherit}
+    .footer-social-icons a:hover{color:var(--brand-red)}
+
+    .footer-tab{width:100%;text-align:left;background:transparent;color:inherit;border:1px solid rgba(127,127,127,.35);padding:12px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+    .footer-tab-icon{font-weight:700;transition:transform .25s ease}
+    .footer-tab[aria-expanded="true"] .footer-tab-icon{transform:rotate(45deg)}
+    .footer-tab-panel{margin-top:12px;border:1px solid rgba(127,127,127,.25);border-radius:10px;padding:14px}
+
+    /* Chat + contact */
+    .chat-icon{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#e40000,#7a0f0f);color:#fff;width:60px;height:60px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:24px;cursor:pointer;box-shadow:0 10px 25px rgba(228,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.08);z-index:3000;transition:opacity .2s ease, transform .2s ease}
+    .chat-icon:hover{transform:scale(1.05)}
+    .chat-icon.is-hidden{opacity:0;transform:scale(0.9);pointer-events:none}
+
+    .contact-form-container{position:fixed;bottom:90px;right:20px;width:700px;max-width:90vw;max-height:80vh;background:#fff;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,.2);z-index:3001;overflow:hidden;transform:translateY(20px);opacity:0;visibility:hidden;transition:opacity .3s ease, transform .3s ease, visibility .3s ease;border:1px solid #e0e0e0;display:flex;flex-direction:column}
+    .contact-form-container.active{transform:translateY(0);opacity:1;visibility:visible}
+    .contact-form-header{background:#333;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .greeting-content{display:flex;align-items:center;gap:12px}
+    .greeting-content p{margin:0;font-size:.9rem;color:#ccc; font-family:var(--ff-body)}
+    .greeting-content h4{margin:0;font-size:1.2rem;color:#fff;font-family:var(--ff-head);letter-spacing:.12em}
+    .brand-logo{display:block;height:36px;width:auto;object-fit:contain;margin:0}
+    .close-btn{font-size:1.5rem;cursor:pointer;background:none;border:none;color:#fff;font-family:sans-serif}
+
+    .contact-form-body{display:flex;overflow:auto}
+    .form-column{flex:1;padding:20px}
+    .details-column{flex:1;padding:20px;background:#f8f8f8;border-left:1px solid #e0e0e0; color: #111;}
+    .details-column p { font-family:var(--ff-body); }
+    .details-column h4 { font-family:var(--ff-head); }
+    .form-label{display:block;margin-bottom:.5rem;font-weight:800;color:#444;font-family:var(--ff-head);letter-spacing:var(--track-ui);text-transform:uppercase}
+    .form-input,.form-select,.form-textarea{width:100%;padding:.75rem;border:1px solid #ccc;border-radius:5px;margin-bottom:1rem;font-size:1rem;transition:border-color .3s ease;font-family:var(--ff-body);letter-spacing:var(--track-tight)}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:#222}
+    .form-textarea{resize:vertical;min-height:80px}
+    .submit-button{background:#222;color:#fff;padding:.75rem 1.5rem;border:none;border-radius:5px;cursor:pointer;transition:background-color .3s ease;width:100%}
+    .submit-button:hover{background:#444}
+
+    .form-toast{position:fixed;right:24px;bottom:160px;padding:12px 14px;border-radius:10px;background:#111;color:#fff;font-weight:700;box-shadow:0 12px 24px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s ease, transform .25s ease;z-index:3002; font-family: var(--ff-head);}
+    .form-toast.show{opacity:1;transform:translateY(0)}.form-toast.success{background:#0f5132}.form-toast.error{background:#842029}
+
+    /* Preloader */
+    #preloader{position:fixed;inset:0;background:#0a0a0a;display:flex;justify-content:center;align-items:center;z-index:9999;transition:opacity .5s ease,visibility .5s ease}
+    #preloader.fade-out{opacity:0;visibility:hidden}
+    .logo-animation{width:250px;animation:pulse 1s ease-in-out 1 forwards}
+    @keyframes pulse{0%{transform:scale(1);opacity:.8}50%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:.8}}
+
+    @media (max-width:768px){
+      nav{min-height:var(--header-h-sm);padding:14px 20px}
+      .full-width-dropdown{top:var(--header-h-sm)}
+      .vehicles-dropdown{padding-top:calc(var(--header-h-sm) + 10px)}
+      .nav-links{gap:18px}
+      .colonial-logo img{height:32px}
+      .owners-badges{grid-template-columns:1fr;max-width:520px}
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <div id="preloader"><img src="assets/Images/Logo/mazda-logo.png" alt="Mazda Logo" class="logo-animation"></div>
+
+  <header id="header">
+    <nav>
+      <a href="index.html" class="nav-logo" aria-label="Mazda home">
+        <img src="assets/Images/Logo/Mazda nav and footer logo.png" alt="Mazda">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" id="vehicles-trigger" aria-haspopup="true" aria-expanded="false">Models</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="about-us-parent"><a href="#" id="about-trigger" aria-haspopup="true" aria-expanded="false">About Us</a></li>
+        <li class="owners-parent"><a href="#" id="owners-trigger" aria-haspopup="true" aria-expanded="false">Owners</a></li>
+      </ul>
+
+      <a href="index.html" class="colonial-logo" aria-label="Colonial Motors">
+        <img src="assets/Images/Colonial Logo/colonial-logo.png" alt="Colonial Motors">
+      </a>
+    </nav>
+  </header>
+
+  <div class="vehicles-dropdown" id="vehicles-dropdown" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="dropdown-close" id="dropdown-close-btn" aria-label="Close models menu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="dropdown-sidebar" role="navigation" aria-label="Filter models">
+      <ul>
+        <li class="active"><a href="#" data-filter="all">All Models</a></li>
+        <li><a href="#" data-filter="suv">SUV Range</a></li>
+        <li><a href="#" data-filter="car">Sedan &amp; Hatch Range</a></li>
+        <li><a href="#" data-filter="pickup">Utility Range</a></li>
+      </ul>
+    </div>
+    <div class="dropdown-content"><div class="vehicle-grid"></div></div>
+  </div>
+
+  <div class="full-width-dropdown about-dropdown" id="about-dropdown" role="menu" aria-label="About Mazda" aria-hidden="true">
+    <div class="dropdown-column">
+      <h4>About Mazda</h4>
+      <ul>
+        <li><a href="who-we-are.html">Who We Are</a></li>
+      </ul>
+    </div>
+    <div class="dropdown-column">
+      <h4>Career</h4>
+      <ul>
+        <li><a href="careers.html">Current Openings</a></li>
+        <li><a href="careers.html">Life at Mazda</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="owners-dropdown full-width-dropdown" id="owners-dropdown" role="menu" aria-label="Mazda Owners" aria-hidden="true">
+    <div class="mega-grid">
+      <div class="left-wrap">
+        <div class="owners-cards">
+          <a href="parts.html" class="owner-card">
+            <div class="icon"><img src="assets/Images/OWNERS%20TAB/owners-parts.png" alt="Parts"></div>
+            <h4>Parts</h4>
+            <p>Genuine Mazda parts & accessories.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-content">
+    <main>
+      <section class="hero" id="home" data-theme="dark">
+        <div class="hero-video-container">
+          <video autoplay muted loop playsinline class="hero-video">
+            <source src="assets/Videos/BT-50/Your Mazda journey starts now.mp4" type="video/mp4">
+            <source src="assets/Videos/Main-Hero-Video.webm" type="video/webm">
+            <img src="assets/Images/Hero-Fallback.jpg" alt="Mazda Hero Image">
+          </video>
+          <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <h1>The Soul of Motion</h1>
+          <p class="lead">Discover the exhilarating blend of exquisite design and innovative technology that defines every vehicle we create.</p>
+        </div>
+      </section>
+
+      <section class="section-container" id="range" data-theme="light">
+        <h2 class="section-title">Explore The Range</h2>
+
+        <div class="tabs" role="tablist" id="range-tabs">
+          <div class="tab active" data-tab="all"     role="tab" aria-selected="true">All</div>
+          <div class="tab"        data-tab="suv"     role="tab" aria-selected="false">SUVs</div>
+          <div class="tab"        data-tab="car"     role="tab" aria-selected="false">Cars</div>
+          <div class="tab"        data-tab="pickup"  role="tab" aria-selected="false">UTEs</div>
+        </div>
+
+        <div class="range-grid" id="range-grid"></div>
+      </section>
+
+      <!-- ===== UPDATED "Mazda Owners Get More" SECTION ===== -->
+      <section class="owners-more" id="owners-more" data-theme="light" aria-labelledby="owners-more-title" style="min-height: 50vh; padding: 60px 40px;">
+        <h2 class="section-title" id="owners-more-title">Mazda Owners Get More</h2>
+
+        <!-- Centered, tight badge row with compact pill + close description -->
+        <div class="owners-badges">
+          <!-- Warranty Badge + Description -->
+          <div class="owners-badge-item">
+            <img src="assets/Images/Mazda Owners Get More/Warranty.png" alt="Mazda Warranty Badge">
+            <span class="mini-badge"><i class="fa-solid fa-award" aria-hidden="true"></i> Warranty</span>
+            <p class="badge-desc">03 Year or 100,000 km whichever occurs first</p>
+          </div>
+
+          <!-- Service Badge + Description -->
+          <div class="owners-badge-item">
+            <img src="assets/Images/Mazda Owners Get More/Services.png" alt="Mazda Service Badge">
+            <span class="mini-badge"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Service</span>
+            <p class="badge-desc">5 Labour Free services</p>
+          </div>
+        </div>
+      </section>
+      <!-- ===== /UPDATED SECTION ===== -->
+
+      <section class="section-container" id="journey-section" data-theme="dark">
+        <h2 class="section-title">Your Mazda journey starts now.</h2>
+        <div class="journey-grid"></div>
+      </section>
+    </main>
+
+    <footer id="footer" data-theme="dark">
+      <div class="footer-main">
+        <div class="footer-column">
+          <h4>Explore Mazda</h4>
+          <ul>
+            <li><a href="aboutus.html">Who We Are</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="parts.html">Parts</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Book a Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Our Locations</h4>
+          <p><strong>HEAD OFFICE SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</strong><br>No 449, Negambo Road, Peliyagoda, Sri Lanka.</p>
+          <p><strong>Colonial Motors (Ceylon) Ltd SERVICE CENTER &amp; SPARE PARTS</strong><br>No 41/35, Nagahamulla road, Thalangama south, Pelawaththa, Baththaramulla, Sri Lanka.</p>
+        </div>
+
+        <div class="footer-column">
+          <button class="footer-tab" aria-expanded="false" aria-controls="contact-details-panel">
+            Contact Details <span class="footer-tab-icon">+</span>
+          </button>
+          <div id="contact-details-panel" class="footer-tab-panel" hidden>
+            <div class="footer-contact-block">
+              <h5>HEAD OFFICE</h5>
+              <p>SHOWROOM, SERVICE CENTER &amp; SPARE PARTS</p>
+              <p><strong>Phone:</strong> <a href="tel:+94117699555">0117 699 555</a></p>
+              <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+            </div>
+
+            <div class="footer-contact-block">
+              <h5>Colonial Motors (Ceylon) Ltd</h5>
+              <p>SERVICE CENTER & SPARE PARTS</p>
+              <p><strong>Phone:</strong> <a href="tel:+9412785800">0112 785 800</a></p>
+              <p><strong>Email:</strong> <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-social-section">
+        <h4>FOLLOW US</h4>
+        <div class="footer-social-icons">
+          <a href="https://www.facebook.com/MazdaLanka/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/mazda_lanka/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>| <a href="terms-and-conditions.html">TERMS & CONDITIONS</a> |</p>
+        <p class="copyright">© 2025 Mazda. All rights reserved. Specifications, features, equipment, options and prices subject to change without notice.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- <div class="chat-icon" id="chat-icon" role="button" tabindex="0" aria-controls="contact-form-container" aria-expanded="false" aria-label="Open contact form">
+    <i class="fa-solid fa-message" aria-hidden="true"></i>
+  </div> -->
+
+  <!-- <div class="contact-form-container" id="contact-form-container" aria-hidden="true" role="dialog" aria-label="Contact form">
+    <div class="contact-form-header">
+      <div class="greeting-content">
+        <img src="assets/Images/Logo/mazda-logo.png" alt="Mazda Logo" class="brand-logo">
+        <div><p>WE ARE HERE</p><h4>LET'S CHAT</h4></div>
+      </div>
+      <button class="close-btn" id="form-close-btn" aria-label="Close contact form">×</button>
+    </div>
+    <div class="contact-form-body">
+      <div class="form-column">
+        <form id="contactForm" novalidate>
+          <div><label for="recipient" class="form-label">Contact Person</label>
+            <select id="recipient" class="form-select" aria-label="Choose a contact">
+              <option value="general">GENERAL INQUIRY</option>
+              <option value="sales_manager">SALES MANAGER</option>
+              <option value="spare_parts_manager">SPARE PARTS MANAGER</option>
+              <option value="workshop_manager">WORKSHOP MANAGER</option>
+            </select></div>
+          <div><label for="name" class="form-label">Your Name</label><input type="text" id="name" class="form-input" placeholder="Enter your full name" required></div>
+          <div><label for="email" class="form-label">Email Address</label><input type="email" id="email" class="form-input" placeholder="Enter your email address" required></div>
+          <div><label for="phone" class="form-label">Contact Number</label><input type="tel" id="phone" class="form-input" placeholder="Enter your phone number" inputmode="tel"></div>
+          <div><label for="message" class="form-label">Your Message</label><textarea id="message" class="form-textarea" rows="4" placeholder="Type your message here..." required></textarea></div>
+          <button type="submit" class="submit-button">Send Message</button>
+        </form>
+      </div>
+      <div class="details-column">
+        <div class="contact-details-item"><h4>OUR CONTACT DETAILS</h4></div>
+        <div class="contact-details-item">
+          <h4>HEAD OFFICE</h4>
+          <p>SHOWROOM, SERVICE CENTER & SPARE PARTS</p>
+          <p>No 449, Negambo Road, Peliyagoda, Sri Lanka.</p>
+          <p>Phone: <a href="tel:+94117699555">0117 699 555</a></p>
+          <p>Email: <a href="mailto:info@mazdalanka.lk">info@mazdalanka.lk</a></p>
+        </div>
+        <div class="contact-details-item">
+          <h4>Colonial Motors (Ceylon) Ltd</h4>
+          <p>SERVICE CENTER & SPARE PARTS</p>
+          <p>No 41/35, Nagahamulla road Thalangama south, Pelawaththa, Baththaramulla Sri Lanka.</p>
+          <p>Phone: <a href="tel:+9412785800">0112 785 800</a></p>
+        </div>
+        <div class="business-hours">
+          <h4>BUSINESS HOURS</h4>
+          <p>Monday - Friday: 8:30 AM - 5:30 PM</p>
+          <p>Saturday: 9:00 AM - 1:00 PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div id="formToast" class="form-toast" role="status" aria-live="polite"></div>
+<script src="./js/load-chat.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    /* ===== Vehicles list ===== */
+    const vehicles = [
+      { name:'Mazda CX-3',        subtitle:'Compact Crossover',   category:'suv',    img:'assets/Images/VehiclesWebImages/cx-3%20Original.png',           link:'cx3-detail.html', build:'buildyourmazda-cx3.html' },
+      { name:'Mazda CX-5',        subtitle:'Dynamic Crossover',   category:'suv',    img:'assets/Images/VehiclesWebImages/cx-5%20Original.png',           link:'cx5-detail.html', build:'buildyourmazda-cx5.html' },
+      { name:'Mazda CX-60',       subtitle:'Performance SUV',     category:'suv',    img:'assets/Images/VehiclesWebImages/cx-60%20Original.png',          link:'cx60-detail.html', build:'buildyourmazda-cx60.html' },
+      { name:'Mazda3 Sedan',      subtitle:'Sophisticated Sedan', category:'car',    img:'assets/Images/VehiclesWebImages/m3-sdn.png',                    link:'mazda3-detail.html', build:'buildyourmazda-m3.html' },
+      { name:'Mazda BT-50',       subtitle:'Rugged Pickup',       category:'pickup', img:'assets/Images/VehiclesWebImages/BT-50%20Original.webp',         link:'bt50-detail.html', build:'buildyourmazda-bt50.html' },
+      { name:'Mazda2 Sedan',      subtitle:'Elegant Sedan',       category:'car',    img:'assets/Images/VehiclesWebImages/Mazda2%20Original.png',         link:'mazda2-sedan-detail.html', build:'buildyourmazda-m2-sedan.html', boost:true },
+      { name:'Mazda2 Hatchback',  subtitle:'Agile Hatchback',     category:'car',    img:'assets/Images/VehiclesWebImages/Mazda-2%20HatchBack%20Original.png',link:'mazda2-hatch-detail.html', build:'buildyourmazda-m2-hatch.html' }
+    ];
+
+    const journeyData = [
+      { name:'CX-3',          img:'assets/Images/Mazda%20CX-3%20SUV/Your%20Mazda%20journey%20starts%20now.jpg',   video:'assets/Videos/CX-3/Your%20Mazda%20journey%20starts%20now1.mp4', link:'cx3-detail.html' },
+      { name:'CX-5',          img:'assets/Images/Mazda%20CX-5/Your%20Mazda%20journey%20starts%20now.jpg',       video:'assets/Videos/CX-5/1234.mp4',                                       link:'cx5-detail.html' },
+      { name:'CX-60',         img:'assets/Images/Mazda%20CX-60/Your%20Mazda%20journey%20starts%20now.jpg',      video:'assets/Videos/CX-60/Your%20Mazda%20journey%20starts%20now.mp4',  link:'cx60-detail.html' },
+      { name:'Mazda2 Sedan',  img:'assets/Images/Mazda2%20Sedan/Your%20Mazda%20journey%20starts%20now.jpg',    video:'assets/Videos/Mazda-2%20Sedan/Your%20Mazda%20journey%20starts%20now.mp4', link:'mazda2-sedan-detail.html' },
+      { name:'Mazda3 Sedan',  img:'assets/Images/Mazda3%20Sedan/Your%20Mazda%20journey%20starts%20now.jpg',    video:'assets/Videos/Mazda-3%20Sedan/Your%20Mazda%20journey%20starts%20now.mp4', link:'mazda3-detail.html' },
+      { name:'BT-50',         img:'assets/Images/BT-50/Your%20Mazda%20journey%20starts%20now.jpg',          video:'assets/Videos/BT-50/Your%20Mazda%20journey%20starts%20now.mp4',  link:'bt50-detail.html' }
+    ];
+
+    /* ===== Dropdowns ===== */
+    const vehiclesTrigger=document.getElementById('vehicles-trigger');
+    const vehiclesDropdown=document.getElementById('vehicles-dropdown');
+    const aboutTrigger=document.getElementById('about-trigger');
+    const aboutDropdown=document.getElementById('about-dropdown');
+    const ownersTrigger=document.getElementById('owners-trigger');
+    const ownersDropdown=document.getElementById('owners-dropdown');
+    const closeBtn=document.getElementById('dropdown-close-btn');
+
+    const filterLinks=document.querySelectorAll('.dropdown-sidebar a');
+    const dropdownVehicleGrid=document.querySelector('.dropdown-content .vehicle-grid');
+
+    function setAria(drop, trigger, open){
+      if(!drop || !trigger) return;
+      drop.setAttribute('aria-hidden', String(!open));
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+    function closeAllDropdowns(){
+      vehiclesDropdown?.classList.remove('active');
+      aboutDropdown?.classList.remove('active');
+      ownersDropdown?.classList.remove('active');
+      setAria(vehiclesDropdown, vehiclesTrigger, false);
+      setAria(aboutDropdown, aboutTrigger, false);
+      setAria(ownersDropdown, ownersTrigger, false);
+      document.body.classList.remove('nav-open');
+      pauseAllJourneyVideos();
+    }
+
+    function vehicleCardForDropdown(v){
+      return `
+        <div class="vehicle-item" data-category="${v.category}">
+          <a href="${v.link}">
+            <img src="${v.img}" alt="${v.name}" class="${v.boost?'boost-scale':''}">
+          </a>
+          <h3>${v.name}</h3>
+          <p class="subtitle">${v.subtitle}</p>
+          <div class="vehicle-cta">
+            <a href="${v.link}">Explore</a>
+            <a href="${v.build || ('build.html?model=' + encodeURIComponent(v.name))}">Build</a>
+          </div>
+        </div>`;
+    }
+
+    function populateVehiclesDropdown(filter='all'){
+      if(!dropdownVehicleGrid) return;
+      dropdownVehicleGrid.innerHTML='';
+      const list=(filter==='all')?vehicles:vehicles.filter(v=>v.category===filter);
+      dropdownVehicleGrid.innerHTML = list.map(vehicleCardForDropdown).join('');
+    }
+
+    vehiclesTrigger?.addEventListener('click',e=>{
+      e.preventDefault(); const willOpen=!vehiclesDropdown.classList.contains('active');
+      closeAllDropdowns();
+      if(willOpen){
+        vehiclesDropdown.classList.add('active'); document.body.classList.add('nav-open');
+        setAria(vehiclesDropdown, vehiclesTrigger, true);
+        populateVehiclesDropdown();
+      }
+    });
+    aboutTrigger?.addEventListener('click',e=>{
+      e.preventDefault(); e.stopPropagation();
+      const willOpen=!aboutDropdown.classList.contains('active');
+      closeAllDropdowns(); if(willOpen){aboutDropdown.classList.add('active'); setAria(aboutDropdown, aboutTrigger, true);}
+    });
+    ownersTrigger?.addEventListener('click',e=>{
+      e.preventDefault(); e.stopPropagation();
+      const willOpen=!ownersDropdown.classList.contains('active');
+      closeAllDropdowns(); if(willOpen){ownersDropdown.classList.add('active'); setAria(ownersDropdown, ownersTrigger, true);}
+    });
+    closeBtn?.addEventListener('click',()=>closeAllDropdowns());
+
+    document.addEventListener('click',e=>{
+      const inAny =
+        (vehiclesDropdown && (vehiclesDropdown.contains(e.target) || vehiclesTrigger?.contains(e.target))) ||
+        (aboutDropdown && (aboutDropdown.contains(e.target) || aboutTrigger?.contains(e.target))) ||
+        (ownersDropdown && (ownersDropdown.contains(e.target) || ownersTrigger?.contains(e.target)));
+      if(!inAny) closeAllDropdowns();
+    });
+
+    filterLinks.forEach(link=>{
+      link.addEventListener('click',function(e){
+        e.preventDefault();
+        filterLinks.forEach(l=>l.parentElement.classList.remove('active'));
+        this.parentElement.classList.add('active');
+        populateVehiclesDropdown(this.dataset.filter);
+      });
+    });
+
+    /* ===== EXPLORE THE RANGE ===== */
+    const rangeGrid = document.getElementById('range-grid');
+    const tabs = document.querySelectorAll('#range-tabs .tab');
+
+    function cardHTML(v){
+      return `
+        <a href="${v.link}" class="range-card">
+          <img src="${v.img}" alt="${v.name}" class="${v.boost?'boost-scale':''}">
+          <h3>${v.name}</h3>
+          <p class="subtitle">${v.subtitle}</p>
+        </a>`;
+    }
+    function renderRange(category){
+      if(!rangeGrid) return;
+      let list = [];
+      if(category==='all'){
+        list = [
+          vehicles.find(v=>v.name==='Mazda CX-3'),
+          vehicles.find(v=>v.name==='Mazda CX-5'),
+          vehicles.find(v=>v.name==='Mazda CX-60'),
+          vehicles.find(v=>v.name==='Mazda3 Sedan'),
+          vehicles.find(v=>v.name==='Mazda BT-50'),
+          vehicles.find(v=>v.name==='Mazda2 Sedan'),
+          vehicles.find(v=>v.name==='Mazda2 Hatchback')
+        ].filter(Boolean);
+        rangeGrid.classList.add('seven-layout');
+      }else{
+        list = vehicles.filter(v=>v.category===category);
+        rangeGrid.classList.remove('seven-layout');
+      }
+      rangeGrid.innerHTML = list.map(cardHTML).join('');
+    }
+    function selectRangeTab(key){
+      tabs.forEach(t=>{t.classList.remove('active'); t.setAttribute('aria-selected','false');});
+      const target = Array.from(tabs).find(t=>t.dataset.tab===key) || tabs[0];
+      target.classList.add('active'); target.setAttribute('aria-selected','true');
+      renderRange(target.dataset.tab);
+    }
+    renderRange('all');
+    tabs.forEach(tab=>tab.addEventListener('click', ()=>selectRangeTab(tab.dataset.tab)));
+
+    /* ===== Journey grid with top-left model badge ===== */
+    const journeyGrid=document.querySelector('#journey-section .journey-grid');
+    function populateJourneyGrid(){
+      if(!journeyGrid) return;
+      journeyGrid.innerHTML='';
+      journeyData.forEach(v=>{
+        journeyGrid.insertAdjacentHTML('beforeend',`
+          <a href="${v.link}" class="journey-card">
+            <img src="${v.img}" class="journey-card__image" alt="Mazda ${v.name}">
+            <video src="${v.video}" class="journey-card__video" muted playsinline loop preload="metadata"></video>
+            <div class="journey-card__badge">${v.name}</div>
+            <div class="journey-card__overlay"></div>
+            <div class="journey-card__content"><h4>${v.name}</h4></div>
+          </a>`);
+      });
+    }
+    function pauseAllJourneyVideos(except=null){
+      document.querySelectorAll('.journey-card').forEach(card=>{
+        const v=card.querySelector('.journey-card__video');
+        if(!v) return;
+        if(except && v===except) return;
+        v.pause(); v.currentTime=0; card.classList.remove('playing');
+      });
+    }
+    function bindJourneyVideoControls(){
+      const cards=document.querySelectorAll('.journey-card');
+      cards.forEach(card=>{
+        const video=card.querySelector('.journey-card__video');
+        if(!video) return;
+        video.muted=true; video.setAttribute('muted',''); video.playsInline=true;
+        card.addEventListener('pointerenter',e=>{
+          if(e.pointerType!=='mouse') return;
+          pauseAllJourneyVideos(video);
+          const p = video.play(); if(p && p.catch){ p.catch(()=>{}); }
+          card.classList.add('playing');
+        });
+        card.addEventListener('pointerleave',e=>{
+          if(e.pointerType!=='mouse') return;
+          video.pause(); video.currentTime=0; card.classList.remove('playing');
+        });
+      });
+      window.addEventListener('blur',()=>pauseAllJourneyVideos());
+      document.addEventListener('visibilitychange',()=>{ if(document.hidden) pauseAllJourneyVideos(); });
+    }
+    populateJourneyGrid();
+    bindJourneyVideoControls();
+
+    /* ===== Contact Form widget ===== */
+    const chatIcon=document.getElementById('chat-icon');
+    const contactFormContainer=document.getElementById('contact-form-container');
+    const formCloseBtn=document.getElementById('form-close-btn');
+    const contactForm=document.getElementById('contactForm');
+    const formToast=document.getElementById('formToast');
+
+    function showForm(){
+      contactFormContainer.classList.add('active');
+      contactFormContainer.setAttribute('aria-hidden','false');
+      chatIcon.setAttribute('aria-expanded','true');
+      chatIcon.classList.add('is-hidden');
+      pauseAllJourneyVideos();
+      const firstInput=document.querySelector('#contactForm input, #contactForm select, #contactForm textarea');
+      firstInput && firstInput.focus({preventScroll:true});
+    }
+    function hideForm(){
+      contactFormContainer.classList.remove('active');
+      contactFormContainer.setAttribute('aria-hidden','true');
+      chatIcon.setAttribute('aria-expanded','false');
+      chatIcon.classList.remove('is-hidden');
+    }
+    function toggleForm(){contactFormContainer.classList.contains('active')?hideForm():showForm();}
+    chatIcon?.addEventListener('click',e=>{e.stopPropagation();toggleForm();});
+    chatIcon?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleForm();}});
+    formCloseBtn?.addEventListener('click',e=>{e.stopPropagation();hideForm();});
+    contactFormContainer?.addEventListener('click',e=>{e.stopPropagation();});
+    document.addEventListener('click',e=>{
+      const clickedOutside = !contactFormContainer.contains(e.target) && !chatIcon.contains(e.target);
+      if(clickedOutside) hideForm();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape') hideForm();});
+    function showFormToast(text,type='success'){
+      if(!formToast) return;
+      formToast.textContent=text;
+      formToast.classList.remove('success','error','show');
+      formToast.classList.add(type,'show');
+      setTimeout(()=>formToast.classList.remove('show'),3000);
+    }
+    contactForm?.addEventListener('submit',function(e){
+      e.preventDefault();
+      const name=(document.getElementById('name')?.value||'').trim();
+      const email=(document.getElementById('email')?.value||'').trim();
+      const message=(document.getElementById('message')?.value||'').trim();
+      if(!name||!email||!message){showFormToast('Please fill out all required fields.','error');return;}
+      console.log('Form Submitted:',Object.fromEntries(new FormData(contactForm).entries()));
+      showFormToast(`Thank you, ${name}! We will get back to you shortly.`,'success');
+      this.reset(); hideForm();
+    });
+
+    /* ===== Footer Contact Details toggle ===== */
+    const footerTab=document.querySelector('.footer-tab');
+    const footerPanel=document.getElementById('contact-details-panel');
+    footerTab?.addEventListener('click',()=>{
+      const expanded = footerTab.getAttribute('aria-expanded') === 'true';
+      footerTab.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) { footerPanel.setAttribute('hidden',''); }
+      else { footerPanel.removeAttribute('hidden'); }
+    });
+
+    /* ===== Theme switch on scroll ===== */
+    const themedBlocks = Array.from(document.querySelectorAll('[data-theme]'));
+    const headerEl = document.getElementById('header');
+
+    function setTheme(el){
+      const theme = el.getAttribute('data-theme');
+      const isLight = theme === 'light';
+      document.body.classList.toggle('theme-light', isLight);
+      document.body.classList.toggle('theme-dark', !isLight);
+      headerEl.classList.toggle('light-theme', isLight);
+    }
+    let ticking=false;
+    function onScroll(){
+      if(ticking) return;
+      requestAnimationFrame(()=>{
+        const mid = window.innerHeight/2;
+        let best=null, bestDist=Infinity;
+        for(const el of themedBlocks){
+          const r = el.getBoundingClientRect();
+          const center = r.top + r.height/2;
+          const d = Math.abs(center - mid);
+          if(d < bestDist){bestDist=d; best=el;}
+        }
+        if(best) setTheme(best);
+        ticking=false;
+      });
+      ticking=true;
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    /* ===== Preloader ===== */
+    const preloader=document.getElementById('preloader');
+    const mainContent=document.getElementById('main-content');
+    const hasVisited=sessionStorage.getItem('hasVisited');
+    if(!hasVisited){
+      setTimeout(()=>{preloader.classList.add('fade-out');setTimeout(()=>{preloader.style.display='none';mainContent.style.opacity=1;},500);},900);
+      sessionStorage.setItem('hasVisited','true');
+    }else{preloader.style.display='none';mainContent.style.opacity=1;}
+  });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
